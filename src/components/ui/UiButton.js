@@ -6,7 +6,31 @@ export class UiButton extends BaseComponent {
     }
 
     connectedCallback() {
+        this._onClick = (ev) => {
+            const href = this.getAttribute('href') || '';
+            if (!href.startsWith('#') || href.length <= 1) return;
+
+            const id = href.slice(1);
+            const home = globalThis.document?.querySelector?.('home-view');
+            const target = globalThis.document?.getElementById?.(id)
+                || home?.shadowRoot?.getElementById?.(id)
+                || home?.shadowRoot?.querySelector?.('#' + id);
+
+            if (target) {
+                ev.preventDefault();
+                target.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+                globalThis.history?.replaceState?.(null, '', href);
+            }
+        };
+
+        this.shadowRoot?.addEventListener?.('click', this._onClick);
         this.#render();
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback?.();
+        this.shadowRoot?.removeEventListener?.('click', this._onClick);
+        this._onClick = null;
     }
 
     attributeChangedCallback() {

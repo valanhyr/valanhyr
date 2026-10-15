@@ -10,15 +10,15 @@
   },
   {
     "_type": "link",
-    "_id": "link-linkedin",
-    "label": "LinkedIn",
-    "href": "https://www.linkedin.com/in/francisco-josé-raya-carmona-15961588"
+    "_id": "link-email",
+    "label": "Email",
+    "href": "mailto:xraya@outlook.es"
   },
   {
     "_type": "link",
-    "_id": "link-email",
-    "label": "Email",
-    "href": "xraya@outlook.es"
+    "_id": "link-linkedin",
+    "label": "LinkedIn",
+    "href": "https://www.linkedin.com/in/francisco-josé-raya-carmona-15961588"
   },
   {
     "_type": "link",
@@ -118,7 +118,12 @@
     "role": "Lead Software Developer",
     "period": "2025 — Presente",
     "location": "Palma de Mallorca",
-    "stack": ["IA", "Angular", "Architecture", "Spec-driven"],
+    "stack": [
+      "IA",
+      "Angular",
+      "Architecture",
+      "Spec-driven"
+    ],
     "achievements": [
       "Liderazgo técnico del equipo de evolución y mitigación de deuda técnica transversal.",
       "Orquestación de estrategias de vanguardia e integración de IA (Gemini CLI) en el ciclo de vida de desarrollo.",
@@ -132,7 +137,12 @@
     "role": "Consultant I – Software Development",
     "period": "2024 — 2025",
     "location": "Palma de Mallorca",
-    "stack": ["Angular 18", "Cypress", "Jenkins", "OpenTelemetry"],
+    "stack": [
+      "Angular 18",
+      "Cypress",
+      "Jenkins",
+      "OpenTelemetry"
+    ],
     "achievements": [
       "Optimización sustancial de performance en operativas críticas, alcanzando niveles de excelencia en Core Web Vitals.",
       "Implementación de observabilidad Full-stack con OpenTelemetry y logger asíncrono (Pino).",
@@ -146,7 +156,12 @@
     "role": "Full Stack Developer",
     "period": "2022 — 2024",
     "location": "Palma de Mallorca",
-    "stack": [".NET", "Angular", "Node.js", "MongoDB"],
+    "stack": [
+      ".NET",
+      "Angular",
+      "Node.js",
+      "MongoDB"
+    ],
     "achievements": [
       "Digitalización completa del ciclo de vida de activos (35 hoteles) mediante plataforma propia.",
       "Desarrollo de App Desktop (.NET), Web (Angular) y API (Node.js) con persistencia en MongoDB Atlas.",
@@ -194,14 +209,23 @@
     "_id": "proj-mana-forge",
     "name": "Mana Forge (Polyglot AI Monorepo)",
     "description": "Ecosistema distribuido para análisis de MTG con IA (Llama 3.3), caché Redis y arquitectura políglota (Java, Python, React).",
-    "stack": ["React", "Spring Boot", "FastAPI", "Redis", "Docker"],
+    "stack": [
+      "React",
+      "Spring Boot",
+      "FastAPI",
+      "Redis",
+      "Docker"
+    ],
     "highlights": [
       "Integración de IA estructurada con Groq",
       "Estrategia de caché multi-nivel",
       "Orquestación completa con Docker Compose"
     ],
     "links": [
-      { "label": "Repo", "href": "https://github.com/valanhyr/mana-forge-app" }
+      {
+        "label": "Repo",
+        "href": "https://github.com/valanhyr/mana-forge-app"
+      }
     ]
   },
   {
@@ -209,14 +233,22 @@
     "_id": "proj-valanhyr",
     "name": "Valanhyr Portfolio Engine",
     "description": "Motor de portfolio de alto rendimiento basado en APIs nativas (Web Components, Shadow DOM).",
-    "stack": ["Web Components", "Vanilla JS", "Shadow DOM", "AI-Spec"],
+    "stack": [
+      "Web Components",
+      "Vanilla JS",
+      "Shadow DOM",
+      "AI-Spec"
+    ],
     "highlights": [
       "Zero-dependency architecture",
       "Spec-driven development via Gemini CLI",
       "High-fidelity Canvas Particle Graph"
     ],
     "links": [
-      { "label": "Repo", "href": "#" }
+      {
+        "label": "Repo",
+        "href": "#"
+      }
     ]
   },
   {
@@ -235,36 +267,197 @@
       "ai": "#00ffcc"
     },
     "groups": {
-      "frontend": ["Angular", "TypeScript", "Signals", "Web Components", "Tailwind", "JS (ES6+)"],
-      "backend": ["Node.js", "Spring Boot", "FastAPI", "Redis", "MongoDB", "BFF"],
-      "ai": ["Gemini CLI", "Spec-driven", "Prompt Eng.", "Automation"],
-      "tools": ["OpenTelemetry", "Pino", "Performance", "Testing", "Docker", "Jenkins"]
+      "frontend": [
+        "Angular",
+        "TypeScript",
+        "Signals",
+        "Web Components",
+        "Tailwind",
+        "JS (ES6+)"
+      ],
+      "backend": [
+        "Node.js",
+        "Spring Boot",
+        "FastAPI",
+        "Redis",
+        "MongoDB",
+        "BFF"
+      ],
+      "ai": [
+        "Gemini CLI",
+        "Spec-driven",
+        "Prompt Eng.",
+        "Automation"
+      ],
+      "tools": [
+        "OpenTelemetry",
+        "Pino",
+        "Performance",
+        "Testing",
+        "Docker",
+        "Jenkins"
+      ]
     }
   },
-  { "_type": "skill", "_id": "s-js", "name": "JavaScript (ES6+)", "group": "frontend", "level": "core" },
-  { "_type": "skill", "_id": "s-ts", "name": "TypeScript", "group": "frontend", "level": "top" },
-  { "_type": "skill", "_id": "s-ang", "name": "Angular (v16-v20)", "group": "frontend", "level": "top" },
-  { "_type": "skill", "_id": "s-sig", "name": "Signals / RxJS", "group": "frontend", "level": "top" },
-  { "_type": "skill", "_id": "s-wc", "name": "Web Components", "group": "frontend", "level": "platform" },
-  { "_type": "skill", "_id": "s-tw", "name": "Tailwind CSS", "group": "frontend", "level": "platform" },
-  
-  { "_type": "skill", "_id": "s-node", "name": "Node.js", "group": "backend", "level": "core" },
-  { "_type": "skill", "_id": "s-sb", "name": "Spring Boot", "group": "backend", "level": "core" },
-  { "_type": "skill", "_id": "s-fast", "name": "FastAPI", "group": "backend", "level": "core" },
-  { "_type": "skill", "_id": "s-redis", "name": "Redis", "group": "backend", "level": "platform" },
-  { "_type": "skill", "_id": "s-mongo", "name": "MongoDB", "group": "backend", "level": "platform" },
-  { "_type": "skill", "_id": "s-bff", "name": "BFF Architecture", "group": "backend", "level": "platform" },
-
-  { "_type": "skill", "_id": "s-gem", "name": "Gemini CLI Ent.", "group": "ai", "level": "top" },
-  { "_type": "skill", "_id": "s-spec", "name": "Spec-driven Dev", "group": "ai", "level": "top" },
-  { "_type": "skill", "_id": "s-prompt", "name": "Advanced Prompting", "group": "ai", "level": "platform" },
-  { "_type": "skill", "_id": "s-auto", "name": "AI Automation", "group": "ai", "level": "platform" },
-
-  { "_type": "skill", "_id": "s-otel", "name": "OpenTelemetry", "group": "tools", "level": "core" },
-  { "_type": "skill", "_id": "s-pino", "name": "Pino Logger", "group": "tools", "level": "core" },
-  { "_type": "skill", "_id": "s-perf", "name": "Perf. Optimization", "group": "tools", "level": "top" },
-  { "_type": "skill", "_id": "s-lead", "name": "Technical Leadership", "group": "tools", "level": "top" },
-  { "_type": "skill", "_id": "s-dd", "name": "Datadog", "group": "tools", "level": "platform" },
-  { "_type": "skill", "_id": "s-dock", "name": "Docker", "group": "tools", "level": "platform" },
-  { "_type": "skill", "_id": "s-test", "name": "Cypress/Playwright", "group": "tools", "level": "platform" }
+  {
+    "_type": "skill",
+    "_id": "s-js",
+    "name": "JavaScript (ES6+)",
+    "group": "frontend",
+    "level": "core"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-ts",
+    "name": "TypeScript",
+    "group": "frontend",
+    "level": "top"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-ang",
+    "name": "Angular (v16-v20)",
+    "group": "frontend",
+    "level": "top"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-sig",
+    "name": "Signals / RxJS",
+    "group": "frontend",
+    "level": "top"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-wc",
+    "name": "Web Components",
+    "group": "frontend",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-tw",
+    "name": "Tailwind CSS",
+    "group": "frontend",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-node",
+    "name": "Node.js",
+    "group": "backend",
+    "level": "core"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-sb",
+    "name": "Spring Boot",
+    "group": "backend",
+    "level": "core"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-fast",
+    "name": "FastAPI",
+    "group": "backend",
+    "level": "core"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-redis",
+    "name": "Redis",
+    "group": "backend",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-mongo",
+    "name": "MongoDB",
+    "group": "backend",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-bff",
+    "name": "BFF Architecture",
+    "group": "backend",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-gem",
+    "name": "Gemini CLI Ent.",
+    "group": "ai",
+    "level": "top"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-spec",
+    "name": "Spec-driven Dev",
+    "group": "ai",
+    "level": "top"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-prompt",
+    "name": "Advanced Prompting",
+    "group": "ai",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-auto",
+    "name": "AI Automation",
+    "group": "ai",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-otel",
+    "name": "OpenTelemetry",
+    "group": "tools",
+    "level": "core"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-pino",
+    "name": "Pino Logger",
+    "group": "tools",
+    "level": "core"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-perf",
+    "name": "Perf. Optimization",
+    "group": "tools",
+    "level": "top"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-lead",
+    "name": "Technical Leadership",
+    "group": "tools",
+    "level": "top"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-dd",
+    "name": "Datadog",
+    "group": "tools",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-dock",
+    "name": "Docker",
+    "group": "tools",
+    "level": "platform"
+  },
+  {
+    "_type": "skill",
+    "_id": "s-test",
+    "name": "Cypress/Playwright",
+    "group": "tools",
+    "level": "platform"
+  }
 ]

@@ -9,7 +9,7 @@ test('SanityService', async (t) => {
         assert.ok(Array.isArray(data));
         const basics = data.find(item => item._type === 'basics');
         assert.ok(basics);
-        assert.equal(basics.name, 'Your Name');
+        assert.equal(basics.name, 'Francisco José Raya Carmona');
     });
 
     await t.test('urlFor should return a builder', () => {

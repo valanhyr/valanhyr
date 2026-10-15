@@ -1,8 +1,23 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { SanityService } from '../../services/SanityService.js';
+import { store } from '../../store/state.js';
 
 export class CvExperience extends BaseComponent {
     async connectedCallback() {
+        this.bindState('cv', (cv) => {
+            if (cv?.experience && cv.experience.length > 0) {
+                this.#render(cv.experience);
+                this.#setupDynamicLine();
+            }
+        });
+
+        const cv = store.state.cv;
+        if (cv?.experience && cv.experience.length > 0) {
+            this.#render(cv.experience);
+            this.#setupDynamicLine();
+            return;
+        }
+
         this.showSkeleton('<div class="skeleton" style="height: 300px;"></div>');
         try {
             const experience = await SanityService.fetch('*[_type == "experience"]');

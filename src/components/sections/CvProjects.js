@@ -1,8 +1,21 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { SanityService } from '../../services/SanityService.js';
+import { store } from '../../store/state.js';
 
 export class CvProjects extends BaseComponent {
     async connectedCallback() {
+        this.bindState('cv', (cv) => {
+            if (cv?.projects && cv.projects.length > 0) {
+                this.#render(cv.projects);
+            }
+        });
+
+        const cv = store.state.cv;
+        if (cv?.projects && cv.projects.length > 0) {
+            this.#render(cv.projects);
+            return;
+        }
+
         this.showSkeleton('<div class="skeleton" style="height: 440px;"></div>');
         try {
             const projects = await SanityService.fetch('*[_type == "project"]');

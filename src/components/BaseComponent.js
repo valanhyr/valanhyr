@@ -4,11 +4,23 @@ export class BaseComponent extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: 'open' });
+        this._unsubscribers = [];
     }
 
     // Helper to bind a property to the store
     bindState(key, callback) {
-        store.subscribe(key, callback);
+        if (!this._unsubscribers) this._unsubscribers = [];
+        const unsub = store.subscribe(key, callback);
+        if (typeof unsub === 'function') {
+            this._unsubscribers.push(unsub);
+        }
+    }
+
+    disconnectedCallback() {
+        if (this._unsubscribers) {
+            this._unsubscribers.forEach(unsub => unsub());
+            this._unsubscribers = [];
+        }
     }
 
     render(html) {

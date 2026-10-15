@@ -97,7 +97,13 @@ export class CvContact extends BaseComponent {
                             <div>
                                 <div class="label">Technical Links</div>
                                 <div class="row" style="margin-top: 0.5rem;">
-                                    ${(Array.isArray(cv?.links) ? cv.links : []).slice(0, 4).map(l => `<ui-button href="${l.href}">${l.label}</ui-button>`).join('')}
+                                    ${(Array.isArray(cv?.links) ? cv.links : []).slice(0, 4).map(l => {
+                                        const rawHref = String(l?.href || '');
+                                        const isEmail = String(l?.label || '').toLowerCase() === 'email' || (rawHref.includes('@') && !rawHref.startsWith('http'));
+                                        const href = isEmail && !rawHref.startsWith('mailto:') ? `mailto:${rawHref}` : rawHref;
+                                        const isExternal = /^https?:\/\//i.test(href);
+                                        return `<ui-button href="${href}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l?.label || ''}</ui-button>`;
+                                    }).join('')}
                                 </div>
                             </div>
                             <div style="margin-top: auto; opacity: 0.4; font-size: 0.8rem; font-family: var(--font-mono);">

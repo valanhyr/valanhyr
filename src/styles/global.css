@@ -201,7 +201,8 @@ code {
         border: 1px solid #ddd !important;
         border-radius: 0 !important;
     }
-    
+}
+
 /* --- Reveal Protocol --- */
 .reveal-hidden {
     opacity: 0;

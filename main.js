@@ -31,6 +31,7 @@ async function init() {
     `;
 
     initCursor();
+    initHashNavigation();
 }
 
 function updateStructuredData(cv) {
@@ -132,6 +133,28 @@ function initCursor() {
     document.addEventListener('mouseout', (e) => {
         document.body.classList.remove('cursor-hover');
     });
+}
+
+
+function initHashNavigation() {
+    const scrollToHash = () => {
+        const hash = globalThis.location?.hash;
+        if (!hash || hash.length <= 1) return;
+        const id = hash.slice(1);
+        const home = globalThis.document?.querySelector?.('home-view');
+        const target = globalThis.document?.getElementById?.(id)
+            || home?.shadowRoot?.getElementById?.(id)
+            || home?.shadowRoot?.querySelector?.('#' + id);
+        if (target) {
+            target.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        }
+    };
+
+    if (globalThis.location?.hash) {
+        setTimeout(scrollToHash, 150);
+    }
+
+    globalThis.addEventListener?.('hashchange', scrollToHash);
 }
 
 init();

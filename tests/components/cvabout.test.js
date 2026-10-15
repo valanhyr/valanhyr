@@ -19,4 +19,24 @@ test('CvAbout Component', async (t) => {
         // Verify paragraphs (assuming data has paragraphs)
         assert.match(component.shadowRoot.innerHTML, /<p>/);
     });
+
+    await t.test('should render immediately from store.state.cv when available', async () => {
+        const { store } = await import('../../src/store/state.js');
+        store.state.cv = {
+            about: {
+                title: 'Instant About',
+                paragraphs: ['Fast paragraph'],
+                highlights: ['No fetch needed']
+            }
+        };
+
+        const component = new CvAbout();
+        await component.connectedCallback();
+
+        assert.doesNotMatch(component.shadowRoot.innerHTML, /skeleton/i);
+        assert.match(component.shadowRoot.innerHTML, /Instant About/i);
+        assert.match(component.shadowRoot.innerHTML, /Fast paragraph/i);
+
+        store.state.cv = null;
+    });
 });

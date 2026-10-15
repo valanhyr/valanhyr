@@ -9,7 +9,7 @@ test('index.html contains OG/Twitter + theme-color tags', () => {
   const html = fs.readFileSync(indexPath, 'utf8');
 
   assert.match(html, /property="og:type"\s+content="website"/i);
-  assert.match(html, /property="og:site_name"\s+content="Xisco Raya"/i);
+  assert.match(html, /property="og:site_name"\s+content="Francisco José Raya Carmona"/i);
   assert.match(html, /property="og:title"/i);
   assert.match(html, /property="og:description"/i);
   assert.match(html, /property="og:url"\s+content="https:\/\/valanhyr\.pages\.dev\/"/i);

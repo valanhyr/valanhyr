@@ -80,6 +80,7 @@ export class AppNavbar extends BaseComponent {
     }
 
     disconnectedCallback() {
+        super.disconnectedCallback?.();
         this.shadowRoot?.removeEventListener?.('click', this._onClick);
         this.shadowRoot?.removeEventListener?.('change', this._onChange);
         globalThis.removeEventListener?.('keydown', this._onKeyDown);

@@ -2,7 +2,34 @@ import { BaseComponent } from '../BaseComponent.js';
 
 export class AppFooter extends BaseComponent {
     connectedCallback() {
+        this._onClick = (ev) => {
+            const link = ev.target?.closest?.('a[href^="#"]');
+            if (!link) return;
+
+            const href = link.getAttribute('href') || '';
+            const id = href.slice(1);
+            if (!id) return;
+
+            const home = globalThis.document?.querySelector?.('home-view');
+            const target = globalThis.document?.getElementById?.(id)
+                || home?.shadowRoot?.getElementById?.(id)
+                || home?.shadowRoot?.querySelector?.('#' + id);
+
+            if (target) {
+                ev.preventDefault();
+                target.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+                globalThis.history?.replaceState?.(null, '', href);
+            }
+        };
+
+        this.shadowRoot?.addEventListener?.('click', this._onClick);
         this.#render();
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback?.();
+        this.shadowRoot?.removeEventListener?.('click', this._onClick);
+        this._onClick = null;
     }
 
     #render() {
