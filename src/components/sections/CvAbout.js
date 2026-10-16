@@ -1,32 +1,25 @@
 import { BaseComponent } from '../BaseComponent.js';
-import { SanityService } from '../../services/SanityService.js';
 import { store } from '../../store/state.js';
 
 export class CvAbout extends BaseComponent {
-    async connectedCallback() {
-        this.bindState('cv', (cv) => {
-            if (cv?.about) this.#render(cv.about);
-        });
+    connectedCallback() {
+        this.bindState('cv', (cv) => this.#onCvUpdate(cv));
+        this.#onCvUpdate(store.state.cv);
+    }
 
-        const cv = store.state.cv;
-        if (cv?.about) {
-            this.#render(cv.about);
+    #onCvUpdate(cv) {
+        if (!cv) {
+            this.showSkeleton('<div class="skeleton" style="height: 200px;"></div>');
             return;
         }
 
-        this.showSkeleton('<div class="skeleton" style="height: 200px;"></div>');
-        try {
-            const data = await SanityService.fetch('*[_type == "about"]');
-            const aboutData = data[0] || {};
-            if (Object.keys(aboutData).length === 0) {
-                this.#renderEmpty();
-            } else {
-                this.#render(aboutData);
-            }
-        } catch (error) {
-            console.error('Failed to fetch about:', error);
-            this.showError('PROFILE_OFFLINE');
+        const data = cv.about;
+        if (!data || Object.keys(data).length === 0) {
+            this.#renderEmpty();
+            return;
         }
+
+        this.#render(data);
     }
 
     #renderEmpty() {

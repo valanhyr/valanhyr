@@ -18,21 +18,31 @@ global.customElements = {
 
 async function runTest() {
     try {
-        const { SanityService } = await import('../../src/services/SanityService.js');
+        const { store } = await import('../../src/store/state.js');
         const { CvPlatform } = await import('../../src/components/sections/CvPlatform.js');
 
         if (!global.customElements.registry['cv-platform']) {
             throw new Error('cv-platform not registered');
         }
 
-        // Keep this test deterministic: don't depend on cv.json.
-        SanityService.fetch = async () => ([{
-            title: 'Platform & Architecture',
-            bullets: ['A', 'B', 'C']
-        }]);
+        // Test skeleton state when cv is not yet loaded
+        store.state.cv = null;
+        const skeletonSection = new CvPlatform();
+        skeletonSection.connectedCallback();
+        if (!skeletonSection.shadowRoot.innerHTML.includes('skeleton')) {
+            throw new Error('CvPlatform did not show skeleton when cv is null');
+        }
+
+        // Test rendering with store data
+        store.state.cv = {
+            platform: {
+                title: 'Platform & Architecture',
+                bullets: ['A', 'B', 'C']
+            }
+        };
 
         const section = new CvPlatform();
-        await section.connectedCallback();
+        section.connectedCallback();
 
         const html = section.shadowRoot.innerHTML;
         if (!html.includes('Platform & Architecture')) throw new Error('CvPlatform did not render title');
@@ -40,6 +50,7 @@ async function runTest() {
             if (!html.includes(`<li>${b}</li>`)) throw new Error('CvPlatform did not render bullets');
         }
 
+        store.state.cv = null;
         console.log('✅ CvPlatform test passed!');
     } catch (err) {
         console.error('❌ CvPlatform test failed:', err.message);

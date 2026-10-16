@@ -1,33 +1,25 @@
 import { BaseComponent } from '../BaseComponent.js';
-import { SanityService } from '../../services/SanityService.js';
 import { store } from '../../store/state.js';
 
 export class CvProjects extends BaseComponent {
-    async connectedCallback() {
-        this.bindState('cv', (cv) => {
-            if (cv?.projects && cv.projects.length > 0) {
-                this.#render(cv.projects);
-            }
-        });
+    connectedCallback() {
+        this.bindState('cv', (cv) => this.#onCvUpdate(cv));
+        this.#onCvUpdate(store.state.cv);
+    }
 
-        const cv = store.state.cv;
-        if (cv?.projects && cv.projects.length > 0) {
-            this.#render(cv.projects);
+    #onCvUpdate(cv) {
+        if (!cv) {
+            this.showSkeleton('<div class="skeleton" style="height: 440px;"></div>');
             return;
         }
 
-        this.showSkeleton('<div class="skeleton" style="height: 440px;"></div>');
-        try {
-            const projects = await SanityService.fetch('*[_type == "project"]');
-            if (!projects || projects.length === 0) {
-                this.#renderEmpty();
-            } else {
-                this.#render(projects);
-            }
-        } catch (error) {
-            console.error('Failed to fetch projects:', error);
-            this.showError('CMS_FETCH_FAILED');
+        const projects = cv.projects;
+        if (!Array.isArray(projects) || projects.length === 0) {
+            this.#renderEmpty();
+            return;
         }
+
+        this.#render(projects);
     }
 
     #renderEmpty() {
@@ -236,7 +228,7 @@ export class CvProjects extends BaseComponent {
                 <div class="accordion">
                     ${items.length ? items.map((p, index) => {
                         const title = p.title || p.name || 'Project';
-                        const imageUrl = p.mainImage ? SanityService.urlFor(p.mainImage).width(400).url() : null;
+                        const imageUrl = p.imageUrl || (typeof p.mainImage === 'string' ? p.mainImage : null);
                         const bgStyle = imageUrl ? `style="background-image: url('${imageUrl}'); background-size: cover; background-position: center;"` : '';
 
                         return `

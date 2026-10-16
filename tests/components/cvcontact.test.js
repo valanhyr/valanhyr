@@ -24,8 +24,11 @@ test('CvContact Component', async (t) => {
         assert.match(html, /Contact/i);
         assert.match(html, /href="mailto:test@example\.com"/);
         
-        const emailLinkMatch = html.match(/<ui-button[^>]*href="mailto:test@example\.com"[^>]*>Email<\/ui-button>/);
-        assert.ok(emailLinkMatch, 'Email link button must have mailto: prefix');
+        const transmissionMatch = html.match(/<ui-button[^>]*variant="primary"[^>]*href="mailto:test@example\.com"[^>]*target="_blank"[^>]*>Send Transmission<\/ui-button>/);
+        assert.ok(transmissionMatch, 'Send Transmission button must have target="_blank"');
+
+        const emailLinkMatch = html.match(/<ui-button[^>]*href="mailto:test@example\.com"[^>]*target="_blank"[^>]*>Email<\/ui-button>/);
+        assert.ok(emailLinkMatch, 'Email link button must have mailto: prefix and target="_blank"');
 
         store.state.cv = null;
     });

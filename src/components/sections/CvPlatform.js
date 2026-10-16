@@ -1,43 +1,26 @@
 // src/components/sections/CvPlatform.js
 import { BaseComponent } from '../BaseComponent.js';
-import { SanityService } from '../../services/SanityService.js';
 import { store } from '../../store/state.js';
 
 export class CvPlatform extends BaseComponent {
-    async connectedCallback() {
-        this.bindState('cv', (cv) => {
-            if (cv?.platform) {
-                if (!cv.platform.bullets || cv.platform.bullets.length === 0) {
-                    this.#renderEmpty();
-                } else {
-                    this.#render(cv.platform);
-                }
-            }
-        });
+    connectedCallback() {
+        this.bindState('cv', (cv) => this.#onCvUpdate(cv));
+        this.#onCvUpdate(store.state.cv);
+    }
 
-        const cv = store.state.cv;
-        if (cv?.platform) {
-            if (!cv.platform.bullets || cv.platform.bullets.length === 0) {
-                this.#renderEmpty();
-            } else {
-                this.#render(cv.platform);
-            }
+    #onCvUpdate(cv) {
+        if (!cv) {
+            this.showSkeleton('<div class="skeleton" style="height: 240px;"></div>');
             return;
         }
 
-        this.showSkeleton('<div class="skeleton" style="height: 240px;"></div>');
-        try {
-            const data = await SanityService.fetch('*[_type == "platform"]');
-            const platformData = data[0] || {};
-            if (!platformData.bullets || platformData.bullets.length === 0) {
-                this.#renderEmpty();
-            } else {
-                this.#render(platformData);
-            }
-        } catch (error) {
-            console.error('Failed to fetch platform:', error);
-            this.showError('ARCH_LINK_FAILURE');
+        const data = cv.platform;
+        if (!data?.bullets || data.bullets.length === 0) {
+            this.#renderEmpty();
+            return;
         }
+
+        this.#render(data);
     }
 
     #renderEmpty() {

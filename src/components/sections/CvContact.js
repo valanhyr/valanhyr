@@ -87,7 +87,7 @@ export class CvContact extends BaseComponent {
                                 <div class="email-val">${email}</div>
                             </div>
                             <div class="row">
-                                <ui-button variant="primary" href="mailto:${email}">Send Transmission</ui-button>
+                                <ui-button variant="primary" href="mailto:${email}" target="_blank" rel="noopener noreferrer">Send Transmission</ui-button>
                             </div>
                         </div>
                     </ui-card>
@@ -101,7 +101,7 @@ export class CvContact extends BaseComponent {
                                         const rawHref = String(l?.href || '');
                                         const isEmail = String(l?.label || '').toLowerCase() === 'email' || (rawHref.includes('@') && !rawHref.startsWith('http'));
                                         const href = isEmail && !rawHref.startsWith('mailto:') ? `mailto:${rawHref}` : rawHref;
-                                        const isExternal = /^https?:\/\//i.test(href);
+                                        const isExternal = /^(https?:|mailto:)/i.test(href);
                                         return `<ui-button href="${href}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${l?.label || ''}</ui-button>`;
                                     }).join('')}
                                 </div>

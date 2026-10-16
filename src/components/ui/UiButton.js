@@ -40,10 +40,15 @@ export class UiButton extends BaseComponent {
     #render() {
         const href = this.getAttribute('href');
         const variant = this.getAttribute('variant') || 'default';
-        const target = this.getAttribute('target') || '';
-        const rel = this.getAttribute('rel') || '';
+        let target = this.getAttribute('target') || '';
+        let rel = this.getAttribute('rel') || '';
         const type = this.getAttribute('type') || 'button';
         const disabled = this.hasAttribute('disabled');
+
+        if (href && /^mailto:/i.test(href)) {
+            if (!target) target = '_blank';
+            if (!rel) rel = 'noopener noreferrer';
+        }
 
         const cls = `btn ${variant}`;
 

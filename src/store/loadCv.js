@@ -3,6 +3,17 @@ import { SanityService } from '../services/SanityService.js';
 
 const LOCAL_CV_PATH = './src/store/cv.json';
 
+function normalizeProjects(projects) {
+    if (!Array.isArray(projects)) return [];
+    return projects.map(p => {
+        let imageUrl = p.imageUrl || null;
+        if (!imageUrl && p.mainImage) {
+            imageUrl = SanityService.urlFor(p.mainImage).width(400).url();
+        }
+        return { ...p, imageUrl };
+    });
+}
+
 function normalizeCvDocs(docs) {
     const source = Array.isArray(docs) ? docs : [];
     const byType = (t) => source.filter(d => d?._type === t);
@@ -18,7 +29,7 @@ function normalizeCvDocs(docs) {
         links: byType('link'),
         education: byType('education'),
         experience: byType('experience'),
-        projects: byType('project'),
+        projects: normalizeProjects(byType('project')),
         skills: byType('skill'),
         // Used by ParticleGraph: expects cv.graph.palette / cv.graph.groups.
         graph: first('graphSettings')
@@ -54,6 +65,9 @@ export async function loadCv() {
 }`;
 
             cv = await SanityService.fetch(query);
+            if (cv?.projects) {
+                cv.projects = normalizeProjects(cv.projects);
+            }
         } else {
             const res = await fetch(LOCAL_CV_PATH, { cache: 'no-cache' });
             if (!res.ok) throw new Error(`Failed to load cv.json: ${res.status}`);

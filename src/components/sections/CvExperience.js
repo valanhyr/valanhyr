@@ -1,35 +1,25 @@
 import { BaseComponent } from '../BaseComponent.js';
-import { SanityService } from '../../services/SanityService.js';
 import { store } from '../../store/state.js';
 
 export class CvExperience extends BaseComponent {
-    async connectedCallback() {
-        this.bindState('cv', (cv) => {
-            if (cv?.experience && cv.experience.length > 0) {
-                this.#render(cv.experience);
-                this.#setupDynamicLine();
-            }
-        });
+    connectedCallback() {
+        this.bindState('cv', (cv) => this.#onCvUpdate(cv));
+        this.#onCvUpdate(store.state.cv);
+    }
 
-        const cv = store.state.cv;
-        if (cv?.experience && cv.experience.length > 0) {
-            this.#render(cv.experience);
-            this.#setupDynamicLine();
+    #onCvUpdate(cv) {
+        if (!cv) {
+            this.showSkeleton('<div class="skeleton" style="height: 300px;"></div>');
             return;
         }
 
-        this.showSkeleton('<div class="skeleton" style="height: 300px;"></div>');
-        try {
-            const experience = await SanityService.fetch('*[_type == "experience"]');
-            if (!experience || experience.length === 0) {
-                this.#renderEmpty();
-            } else {
-                this.#render(experience);
-            }
-        } catch (error) {
-            console.error('Failed to fetch experience:', error);
-            this.showError('TIMELINE_SYNC_LOST');
+        const experience = cv.experience;
+        if (!Array.isArray(experience) || experience.length === 0) {
+            this.#renderEmpty();
+            return;
         }
+
+        this.#render(experience);
         this.#setupDynamicLine();
     }
 

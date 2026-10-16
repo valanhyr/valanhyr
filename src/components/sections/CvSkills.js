@@ -1,5 +1,4 @@
 import { BaseComponent } from '../BaseComponent.js';
-import { SanityService } from '../../services/SanityService.js';
 import { store } from '../../store/state.js';
 
 function collectLeaves(value, out = []) {
@@ -18,41 +17,30 @@ function collectLeaves(value, out = []) {
 }
 
 export class CvSkills extends BaseComponent {
-    async connectedCallback() {
-        const renderFromSkills = (skillsList) => {
-            const groups = skillsList.reduce((acc, skill) => {
-                const group = skill.group || 'others';
-                if (!acc[group]) acc[group] = [];
-                acc[group].push(skill.name);
-                return acc;
-            }, {});
-            this.#render(groups);
-        };
+    connectedCallback() {
+        this.bindState('cv', (cv) => this.#onCvUpdate(cv));
+        this.#onCvUpdate(store.state.cv);
+    }
 
-        this.bindState('cv', (cv) => {
-            if (cv?.skills && cv.skills.length > 0) {
-                renderFromSkills(cv.skills);
-            }
-        });
-
-        const cv = store.state.cv;
-        if (cv?.skills && cv.skills.length > 0) {
-            renderFromSkills(cv.skills);
+    #onCvUpdate(cv) {
+        if (!cv) {
+            this.showSkeleton('<div class="skeleton" style="height: 300px;"></div>');
             return;
         }
 
-        this.showSkeleton('<div class="skeleton" style="height: 300px;"></div>');
-        try {
-            const skills = await SanityService.fetch('*[_type == "skill"]');
-            if (!skills || skills.length === 0) {
-                this.#renderEmpty();
-            } else {
-                renderFromSkills(skills);
-            }
-        } catch (error) {
-            console.error('Failed to fetch skills:', error);
-            this.showError('DATABASE_ACCESS_DENIED');
+        const skillsList = cv.skills;
+        if (!Array.isArray(skillsList) || skillsList.length === 0) {
+            this.#renderEmpty();
+            return;
         }
+
+        const groups = skillsList.reduce((acc, skill) => {
+            const group = skill.group || 'others';
+            if (!acc[group]) acc[group] = [];
+            acc[group].push(skill.name);
+            return acc;
+        }, {});
+        this.#render(groups);
     }
 
     #renderEmpty() {

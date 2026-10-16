@@ -56,4 +56,15 @@ test('UiButton Component', async (t) => {
 
         assert.strictEqual(defaultPrevented, false);
     });
+
+    await t.test('should default target="_blank" and rel="noopener noreferrer" for mailto hrefs', () => {
+        const mailBtn = new UiButton();
+        mailBtn.setAttribute('href', 'mailto:dev@example.com');
+        mailBtn.connectedCallback();
+
+        const html = mailBtn.shadowRoot.innerHTML;
+        assert.match(html, /target="_blank"/);
+        assert.match(html, /rel="noopener noreferrer"/);
+        assert.match(html, /href="mailto:dev@example\.com"/);
+    });
 });
