@@ -34,14 +34,14 @@ This project is a showcase of "Pragmatic Modernity." It rejects the overhead of 
 └── docs/                 # Architectural Decision Records (ADRs) & Specs
 ```
 
-## 🔌 Switching to real Sanity
+## 🔌 Sanity and local fallback
 
-By default the app runs offline using `src/store/cv.json` (via a Mock Sanity service).
+The app reads from Sanity using the `window.__SANITY__` configuration in `index.html`. If the request fails, it falls back to `src/store/cv.json`. To use only local data, comment out the configuration block.
 
-To read from a real Sanity project:
+To use a different Sanity project:
 
 1. Ensure your dataset is readable from the browser (public dataset + CORS allowed for your domain/localhost).
-2. In `index.html`, define `window.__SANITY__` **before** `main.js` (see the commented example).
+2. Update the `window.__SANITY__` block in `index.html` before `main.js`.
 
 Notes:
 - Don’t ship Sanity tokens in a static site. If you need private reads, put a tiny backend/proxy in front.

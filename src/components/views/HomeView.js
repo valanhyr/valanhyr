@@ -27,7 +27,7 @@ export class HomeView extends BaseComponent {
                     }
                 }
 
-                /* Anchor targets must be in the light DOM (not inside Shadow DOM). */
+                /* Anchor targets rendered here need their own scroll offset. */
                 cv-about,
                 cv-platform,
                 cv-skills,
@@ -36,6 +36,43 @@ export class HomeView extends BaseComponent {
                 cv-education,
                 cv-contact {
                     scroll-margin-top: 96px;
+                }
+
+                .reveal-hidden {
+                    opacity: 0;
+                    transform: translateY(40px);
+                    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+                    will-change: opacity, transform;
+                }
+
+                .reveal-visible {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+
+                .reveal-visible ui-card {
+                    animation: reveal-box 0.8s var(--ease) both;
+                }
+
+                @keyframes reveal-box {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px) scale(0.98);
+                        filter: brightness(2);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0) scale(1);
+                        filter: brightness(1);
+                    }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .reveal-hidden {
+                        transition: none;
+                        opacity: 1;
+                        transform: none;
+                    }
                 }
             </style>
 

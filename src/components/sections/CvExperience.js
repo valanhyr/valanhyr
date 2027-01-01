@@ -54,8 +54,31 @@ export class CvExperience extends BaseComponent {
             });
         };
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        setTimeout(handleScroll, 100);
+        if (this._onScroll) {
+            window.removeEventListener('scroll', this._onScroll);
+        }
+
+        this._onScroll = handleScroll;
+        window.addEventListener('scroll', this._onScroll, { passive: true });
+
+        if (this._scrollInitTimer) {
+            clearTimeout(this._scrollInitTimer);
+        }
+        this._scrollInitTimer = setTimeout(this._onScroll, 100);
+    }
+
+    disconnectedCallback() {
+        super.disconnectedCallback?.();
+
+        if (this._onScroll) {
+            window.removeEventListener('scroll', this._onScroll);
+            this._onScroll = null;
+        }
+
+        if (this._scrollInitTimer) {
+            clearTimeout(this._scrollInitTimer);
+            this._scrollInitTimer = null;
+        }
     }
 
     #renderEmpty() {

@@ -3,6 +3,13 @@ import { SanityService } from '../services/SanityService.js';
 
 const LOCAL_CV_PATH = './src/store/cv.json';
 
+async function loadLocalCv() {
+    const res = await fetch(LOCAL_CV_PATH, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`Failed to load cv.json: ${res.status}`);
+    const docs = await res.json();
+    return normalizeCvDocs(docs);
+}
+
 function normalizeProjects(projects) {
     if (!Array.isArray(projects)) return [];
     return projects.map(p => {
@@ -63,22 +70,23 @@ export async function loadCv() {
   "skills": *[_type == "skill"]|order(group asc, name asc),
   "graph": *[_type == "graphSettings"][0]
 }`;
-
-            cv = await SanityService.fetch(query);
-            if (cv?.projects) {
-                cv.projects = normalizeProjects(cv.projects);
+            try {
+                cv = await SanityService.fetch(query);
+                if (cv?.projects) {
+                    cv.projects = normalizeProjects(cv.projects);
+                }
+            } catch (err) {
+                console.warn('[loadCv] Sanity fetch failed, falling back to local cv.json.', err);
+                cv = await loadLocalCv();
             }
         } else {
-            const res = await fetch(LOCAL_CV_PATH, { cache: 'no-cache' });
-            if (!res.ok) throw new Error(`Failed to load cv.json: ${res.status}`);
-            const docs = await res.json();
-            cv = normalizeCvDocs(docs);
+            cv = await loadLocalCv();
         }
 
         store.state.cv = cv;
         return cv;
     } catch (err) {
-        // Keep UI usable even if CMS/JSON fails to load.
+        console.error('[loadCv] Failed to load CV from both Sanity and local source.', err);
         store.state.cv = null;
         return null;
     }

@@ -282,8 +282,8 @@ export class HeroBanner extends BaseComponent {
                     h1.classList.remove('is-tight', 'is-tighter');
                     tw.classList.add('is-wrapping');
                 }
-            } catch {
-                // no-op
+            } catch (err) {
+                console.warn('[HeroBanner] Failed to compute typewriter wrapping.', err);
             }
         };
 
@@ -295,7 +295,9 @@ export class HeroBanner extends BaseComponent {
             setTimeout(updateTypewriterWrapping, 0);
         }
         if (typeof document !== 'undefined' && document.fonts?.ready) {
-            document.fonts.ready.then(updateTypewriterWrapping).catch(() => {});
+            document.fonts.ready
+                .then(updateTypewriterWrapping)
+                .catch((err) => console.warn('[HeroBanner] document.fonts.ready failed.', err));
         }
     }
 }

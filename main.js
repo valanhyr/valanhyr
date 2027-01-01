@@ -101,8 +101,8 @@ function updateStructuredData(cv) {
         };
 
         el.textContent = JSON.stringify(jsonLd, null, 2);
-    } catch {
-        // no-op
+    } catch (err) {
+        console.warn('[structured-data] Failed to update JSON-LD from CV data.', err);
     }
 }
 
