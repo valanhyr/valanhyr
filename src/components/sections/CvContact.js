@@ -106,6 +106,17 @@ export class CvContact extends BaseComponent {
                                     }).join('')}
                                 </div>
                             </div>
+                            ${cv?.basics?.workMode || cv?.basics?.availability ? `
+                            <div>
+                                <div class="label">Work Preferences</div>
+                                ${cv.basics.workMode ? `<div class="email-val">${cv.basics.workMode}</div>` : ''}
+                                ${cv.basics.availability ? `<div style="opacity:0.75; font-size:0.9rem; margin-top:0.25rem;">${cv.basics.availability}</div>` : ''}
+                            </div>` : ''}
+                            ${Array.isArray(cv?.basics?.languages) && cv.basics.languages.length ? `
+                            <div>
+                                <div class="label">Languages</div>
+                                <div style="font-size:0.9rem;">${cv.basics.languages.map(l => `${l.name} (${l.level})`).join(' · ')}</div>
+                            </div>` : ''}
                             <div style="margin-top: auto; opacity: 0.4; font-size: 0.8rem; font-family: var(--font-mono);">
                                 SYSTEM.STATUS: READY<br>
                                 LOCATION: ${cv?.basics?.location ?? 'REMOTE'}

@@ -66,6 +66,22 @@ function updateStructuredData(cv) {
                 ? cv.links.map(l => String(l?.href || '')).find(h => /^mailto:/i.test(h))
                 : null);
 
+        const current = Array.isArray(cv?.experience)
+            ? (cv.experience.find(e => !e?.endDate) || cv.experience[0])
+            : null;
+        const companyName = current?.company || undefined;
+        const knowsAbout = Array.isArray(cv?.skills)
+            ? [...new Set(cv.skills.map(s => s?.name).filter(Boolean))]
+            : [];
+        const alumniOf = Array.isArray(cv?.education)
+            ? [...new Set(cv.education.map(e => e?.org).filter(Boolean))]
+                .map(n => ({ '@type': 'EducationalOrganization', name: n }))
+            : [];
+        const knowsLanguage = Array.isArray(cv?.basics?.languages)
+            ? cv.basics.languages.map(l => l?.code).filter(Boolean)
+            : [];
+        const [locality, country] = String(cv?.basics?.location || '').split(',').map(s => s.trim());
+
         const jsonLd = {
             '@context': 'https://schema.org',
             '@graph': [
@@ -78,6 +94,11 @@ function updateStructuredData(cv) {
                     ...(description ? { description } : {}),
                     ...(emailHref ? { email: emailHref } : {}),
                     ...(sameAs.length ? { sameAs } : {}),
+                    ...(companyName ? { worksFor: { '@type': 'Organization', name: companyName } } : {}),
+                    ...(knowsAbout.length ? { knowsAbout } : {}),
+                    ...(alumniOf.length ? { alumniOf } : {}),
+                    ...(knowsLanguage.length ? { knowsLanguage } : {}),
+                    ...(locality ? { address: { '@type': 'PostalAddress', addressLocality: locality, ...(country ? { addressCountry: country } : {}) } } : {}),
                     mainEntityOfPage: { '@id': `${baseUrl}#webpage` }
                 },
                 {

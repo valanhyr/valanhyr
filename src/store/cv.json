@@ -3,7 +3,7 @@
     "_type": "basics",
     "_id": "basics",
     "name": "Francisco José Raya Carmona",
-    "role": "Lead Software Developer",
+    "role": "Lead Frontend Developer",
     "location": "Palma de Mallorca, Spain",
     "summary": "Pionero Pragmático especializado en arquitecturas de alto rendimiento (Microfrontends) y optimización del SDLC mediante IA. Experto en transformar sistemas complejos y mitigar deuda técnica con un enfoque orientado a resultados de negocio.",
     "status": "Lead @ RIU Hotels & Resorts"
@@ -70,7 +70,7 @@
     "_type": "hero",
     "_id": "hero",
     "headline": "Arquitectura de Vanguardia e Impacto de Negocio",
-    "subheadline": "Staff Engineer especializado en IA, optimización de performance y evolución técnica de ecosistemas masivos.",
+    "subheadline": "Lead Frontend Developer: liderazgo de equipo, performance, evolución técnica e IA aplicada.",
     "primaryCta": {
       "label": "Ver Perfil",
       "href": "#about"
@@ -90,13 +90,13 @@
     "_id": "about",
     "title": "About",
     "paragraphs": [
-      "Lead Software Developer especializado en arquitecturas de alto rendimiento y evolución técnica. Con más de 8 años de experiencia, combino un profundo conocimiento técnico con una visión de negocio estratégica.",
+      "Lead Frontend Developer especializado en arquitecturas de alto rendimiento y evolución técnica. Combino un profundo conocimiento técnico con una visión de negocio estratégica.",
       "Mi enfoque se centra en el 'Pionero Pragmático': adoptar tecnologías de vanguardia como IA y Spec-driven development, pero aplicándolas de forma estable en ecosistemas masivos de microfrontends."
     ],
     "highlights": [
       "Performance-first mindset",
       "AI-Augmented Engineering Lead",
-      "Technical Leadership (Staff/Principal Level)",
+      "Frontend Team Leadership",
       "Business-oriented Technical Architecture"
     ]
   },
@@ -115,7 +115,7 @@
     "_type": "experience",
     "_id": "exp-riu-lead",
     "company": "RIU Hotels & Resorts",
-    "role": "Lead Software Developer",
+    "role": "Lead Frontend Developer",
     "period": "2025 — Presente",
     "location": "Palma de Mallorca",
     "stack": [
