@@ -241,6 +241,7 @@ export class HeroBanner extends BaseComponent {
                     <div class="ctaRow">
                         <ui-button variant="primary" href="${primary.href}">${primary.label}</ui-button>
                         <ui-button href="${secondary.href}">${secondary.label}</ui-button>
+                        <ui-button href="/Francisco-Raya-CV.pdf" download="Francisco-Raya-CV.pdf">Download CV</ui-button>
                     </div>
 
                     <div class="identity">${name} // SYSTEM.PROTO</div>

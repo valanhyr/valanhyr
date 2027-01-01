@@ -2,7 +2,7 @@ import { BaseComponent } from '../BaseComponent.js';
 
 export class UiButton extends BaseComponent {
     static get observedAttributes() {
-        return ['href', 'variant', 'target', 'rel', 'type', 'disabled'];
+        return ['href', 'variant', 'target', 'rel', 'type', 'disabled', 'download'];
     }
 
     connectedCallback() {
@@ -44,6 +44,7 @@ export class UiButton extends BaseComponent {
         let rel = this.getAttribute('rel') || '';
         const type = this.getAttribute('type') || 'button';
         const disabled = this.hasAttribute('disabled');
+        const download = this.hasAttribute('download') ? this.getAttribute('download') : null;
 
         if (href && /^mailto:/i.test(href)) {
             if (!target) target = '_blank';
@@ -53,7 +54,7 @@ export class UiButton extends BaseComponent {
         const cls = `btn ${variant}`;
 
         const inner = href
-            ? `<a class="${cls}" href="${href}" ${target ? `target="${target}"` : ''} ${rel ? `rel="${rel}"` : ''}><div class="sweep"></div><slot></slot></a>`
+            ? `<a class="${cls}" href="${href}" ${target ? `target="${target}"` : ''} ${rel ? `rel="${rel}"` : ''} ${download !== null ? `download="${download}"` : ''}><div class="sweep"></div><slot></slot></a>`
             : `<button class="${cls}" type="${type}" ${disabled ? 'disabled' : ''}><div class="sweep"></div><slot></slot></button>`;
 
         this.render(`
