@@ -1,0 +1,34 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Francisco José Raya Carmona",
+    "identifier": "urn:air:valanhyr.pages.dev:host",
+    "documentationUrl": "https://valanhyr.pages.dev/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:valanhyr.pages.dev:cv:web",
+      "displayName": "Francisco José Raya Carmona - CV / Portfolio",
+      "type": "text/html",
+      "url": "https://valanhyr.pages.dev/",
+      "description": "Portfolio profesional de un Lead Frontend Developer: experiencia, skills, proyectos, educación y contacto.",
+      "capabilities": ["CvLookup", "Experience", "Skills", "Projects"],
+      "representativeQueries": [
+        "Lead frontend developer con experiencia en microfrontends",
+        "Perfil de desarrollador con Angular, React y liderazgo técnico",
+        "Experto en performance web e IA aplicada al desarrollo"
+      ]
+    },
+    {
+      "identifier": "urn:air:valanhyr.pages.dev:cv:pdf",
+      "displayName": "Francisco José Raya Carmona - CV (PDF)",
+      "type": "application/pdf",
+      "url": "https://valanhyr.pages.dev/Francisco-Raya-CV.pdf",
+      "description": "Currículum descargable en PDF.",
+      "representativeQueries": [
+        "Descargar el CV de Francisco Raya Carmona",
+        "Currículum en PDF de un Lead Frontend Developer"
+      ]
+    }
+  ]
+}

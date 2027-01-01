@@ -16,6 +16,7 @@ import './src/components/sections/CvEducation.js';
 import './src/components/sections/CvContact.js';
 
 import { loadCv } from './src/store/loadCv.js';
+import { registerWebMcp } from './src/services/webmcp.js';
 
 const app = document.getElementById('app');
 
@@ -23,6 +24,7 @@ async function init() {
     // Load data early so header/hero can render from JSON.
     const cv = await loadCv();
     updateStructuredData(cv);
+    registerWebMcp(cv);
 
     app.innerHTML = `
         <div id="custom-cursor"></div>

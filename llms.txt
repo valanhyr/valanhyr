@@ -1,0 +1,19 @@
+# Francisco José Raya Carmona
+
+> Lead Frontend Developer especializado en liderazgo técnico, evolución de arquitecturas de microfrontends, performance e IA aplicada. Portfolio/CV profesional.
+
+## Perfil
+
+- [Portfolio / CV](https://valanhyr.pages.dev/): experiencia, skills, proyectos, educación y contacto.
+- [CV en PDF](https://valanhyr.pages.dev/Francisco-Raya-CV.pdf): versión descargable del currículum.
+
+## Enlaces
+
+- [GitHub](https://github.com/valanhyr): código y proyectos.
+- [LinkedIn](https://www.linkedin.com/in/francisco-josé-raya-carmona-15961588): perfil profesional.
+- [Mana Forge](https://mana-forge.com): proyecto personal.
+
+## Optional
+
+- [Sitemap](https://valanhyr.pages.dev/sitemap.xml)
+- [Agentic Resource Discovery manifest](https://valanhyr.pages.dev/.well-known/ard.json)

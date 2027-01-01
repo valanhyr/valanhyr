@@ -216,7 +216,7 @@ export class HeroBanner extends BaseComponent {
             </style>
 
             <section class="hero">
-                <div class="stage" aria-label="Hero particle graph">
+                <div class="stage" role="img" aria-label="Hero particle graph">
                     <particle-graph></particle-graph>
                 </div>
 

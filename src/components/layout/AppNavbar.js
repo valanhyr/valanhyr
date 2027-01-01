@@ -518,7 +518,7 @@ export class AppNavbar extends BaseComponent {
                     </div>
                 </div>
 
-                <div class="backdrop" data-open="${menuOpen ? 'true' : 'false'}" aria-hidden="${menuOpen ? 'false' : 'true'}">
+                <div class="backdrop" data-open="${menuOpen ? 'true' : 'false'}" ${menuOpen ? '' : 'inert'}>
                     <aside class="drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
                         <div class="drawerTop">
                             <div class="drawerTitle">Menu</div>
