@@ -23,6 +23,8 @@ export const messages = {
         'hero.bestPractices': 'Best Practices',
         'hero.lighthouseLabel': 'Lighthouse 100 in Performance, Accessibility, Best Practices and SEO. Verify on PageSpeed Insights',
         'hero.downloadCv': 'Download CV',
+        'cv.pdfUrl': '/Francisco-Raya-CV.pdf',
+        'cv.pdfName': 'Francisco-Raya-CV.pdf',
 
         'about.title': 'About',
         'about.hint': 'CV / Summary',
@@ -69,6 +71,8 @@ export const messages = {
         'hero.bestPractices': 'Buenas prácticas',
         'hero.lighthouseLabel': 'Lighthouse 100 en Rendimiento, Accesibilidad, Buenas prácticas y SEO. Compruébalo en PageSpeed Insights',
         'hero.downloadCv': 'Descargar CV',
+        'cv.pdfUrl': '/Francisco-Raya-CV-es.pdf',
+        'cv.pdfName': 'Francisco-Raya-CV-es.pdf',
 
         'about.title': 'Sobre mí',
         'about.hint': 'CV / Resumen',

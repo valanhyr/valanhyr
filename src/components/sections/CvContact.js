@@ -89,7 +89,7 @@ export class CvContact extends BaseComponent {
                             </div>
                             <div class="row">
                                 <ui-button variant="primary" href="mailto:${email}" target="_blank" rel="noopener noreferrer">${t('contact.send')}</ui-button>
-                                <ui-button href="/Francisco-Raya-CV.pdf" download="Francisco-Raya-CV.pdf">${t('hero.downloadCv')}</ui-button>
+                                <ui-button href="${t('cv.pdfUrl')}" download="${t('cv.pdfName')}">${t('hero.downloadCv')}</ui-button>
                             </div>
                         </div>
                     </ui-card>

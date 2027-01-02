@@ -59,9 +59,14 @@ export function buildTools(cv) {
         },
         {
             name: 'get_cv_pdf_url',
-            description: 'Returns the URL of the downloadable CV in PDF format.',
+            description: 'Returns the URLs of the downloadable CV in PDF format (English and Spanish).',
             inputSchema: EMPTY,
-            execute: async () => asResult({ url: new URL('/Francisco-Raya-CV.pdf', globalThis.location?.origin || 'https://valanhyr.pages.dev').href })
+            execute: async () => {
+                const origin = globalThis.location?.origin || 'https://valanhyr.pages.dev';
+                const en = new URL('/Francisco-Raya-CV.pdf', origin).href;
+                const es = new URL('/Francisco-Raya-CV-es.pdf', origin).href;
+                return asResult({ url: en, urls: { en, es } });
+            }
         }
     ];
 }
