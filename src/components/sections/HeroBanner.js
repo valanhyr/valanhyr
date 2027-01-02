@@ -1,5 +1,6 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t } from '../../i18n/index.js';
 
 export class HeroBanner extends BaseComponent {
     connectedCallback() {
@@ -177,6 +178,26 @@ export class HeroBanner extends BaseComponent {
                 .proofs { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.35rem; }
                 .proofs li { font-weight: 800; }
 
+                .lighthouse {
+                    display: inline-flex;
+                    align-items: center;
+                    flex-wrap: wrap;
+                    gap: 0.5rem 1rem;
+                    margin: 0.5rem 0 0;
+                    padding: 0.25rem 0 0.25rem 1rem;
+                    border-left: 3px solid var(--primary);
+                    font-family: var(--font-mono);
+                    font-size: 0.75rem;
+                    font-weight: 800;
+                    text-transform: uppercase;
+                    letter-spacing: 0.08em;
+                    color: var(--text);
+                    text-decoration: none;
+                }
+                .lighthouse:hover .meta { color: var(--text); }
+                .lighthouse .score { color: var(--primary); font-size: 1rem; margin-right: 0.35rem; }
+                .lighthouse .meta { color: var(--text-dim); }
+
                 .ctaRow {
                     display: flex;
                     gap: 1rem;
@@ -216,7 +237,7 @@ export class HeroBanner extends BaseComponent {
             </style>
 
             <section class="hero">
-                <div class="stage" role="img" aria-label="Hero particle graph">
+                <div class="stage" role="img" aria-label="${t('hero.stageLabel')}">
                     <particle-graph></particle-graph>
                 </div>
 
@@ -238,10 +259,18 @@ export class HeroBanner extends BaseComponent {
   </ul>
 ` : ''}
 
+                    <a class="lighthouse" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvalanhyr.pages.dev%2F" target="_blank" rel="noopener" aria-label="${t('hero.lighthouseLabel')}">
+                        <span><span class="score">100</span>${t('hero.performance')}</span>
+                        <span><span class="score">100</span>${t('hero.a11y')}</span>
+                        <span><span class="score">100</span>${t('hero.bestPractices')}</span>
+                        <span><span class="score">100</span>SEO</span>
+                        <span class="meta">LCP 0.5s &middot; TBT 0ms &middot; CLS 0</span>
+                    </a>
+
                     <div class="ctaRow">
                         <ui-button variant="primary" href="${primary.href}">${primary.label}</ui-button>
                         <ui-button href="${secondary.href}">${secondary.label}</ui-button>
-                        <ui-button href="/Francisco-Raya-CV.pdf" download="Francisco-Raya-CV.pdf">Download CV</ui-button>
+                        <ui-button href="/Francisco-Raya-CV.pdf" download="Francisco-Raya-CV.pdf">${t('hero.downloadCv')}</ui-button>
                     </div>
 
                     <div class="identity">${name} // SYSTEM.PROTO</div>

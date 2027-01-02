@@ -1,279 +1,347 @@
 [
   {
-    "_type": "basics",
-    "_id": "basics",
-    "name": "Francisco José Raya Carmona",
-    "role": "Lead Frontend Developer",
-    "location": "Palma de Mallorca, Spain",
-    "summary": "Pionero Pragmático especializado en arquitecturas de alto rendimiento (Microfrontends) y optimización del SDLC mediante IA. Experto en transformar sistemas complejos y mitigar deuda técnica con un enfoque orientado a resultados de negocio.",
-    "status": "Lead @ RIU Hotels & Resorts"
-  },
-  {
-    "_type": "link",
-    "_id": "link-email",
-    "label": "Email",
-    "href": "mailto:xraya@outlook.es"
-  },
-  {
-    "_type": "link",
-    "_id": "link-linkedin",
-    "label": "LinkedIn",
-    "href": "https://www.linkedin.com/in/francisco-josé-raya-carmona-15961588"
-  },
-  {
-    "_type": "link",
-    "_id": "link-github",
-    "label": "GitHub",
-    "href": "https://github.com/valanhyr"
-  },
-  {
-    "_id": "nav-home",
-    "label": "Home",
-    "href": "#top"
-  },
-  {
-    "_id": "nav-about",
-    "label": "About",
-    "href": "#about"
-  },
-  {
-    "_id": "nav-platform",
-    "label": "Platform",
-    "href": "#platform"
-  },
-  {
-    "_id": "nav-skills",
-    "label": "Skills",
-    "href": "#skills"
-  },
-  {
-    "_id": "nav-experience",
-    "label": "Experience",
-    "href": "#experience"
-  },
-  {
-    "_id": "nav-projects",
-    "label": "Projects",
-    "href": "#projects"
-  },
-  {
-    "_id": "nav-education",
-    "label": "Education",
-    "href": "#education"
-  },
-  {
-    "_id": "nav-contact",
-    "label": "Contact",
-    "href": "#contact"
-  },
-  {
-    "_type": "hero",
-    "_id": "hero",
-    "headline": "Arquitectura de Vanguardia e Impacto de Negocio",
-    "subheadline": "Lead Frontend Developer: liderazgo de equipo, performance, evolución técnica e IA aplicada.",
-    "primaryCta": {
-      "label": "Ver Perfil",
-      "href": "#about"
-    },
-    "secondaryCta": {
-      "label": "Proyectos",
-      "href": "#projects"
-    },
-    "proofs": [
-      "Liderazgo en RIU Hotels: Evolución de 25+ Microfrontends",
-      "AI-Augmented Engineering: Pionero en flujos Spec-driven",
-      "Visión de Negocio: Ex-interventor administrativo con foco en ROI técnico"
-    ]
-  },
-  {
-    "_type": "about",
     "_id": "about",
-    "title": "About",
-    "paragraphs": [
-      "Lead Frontend Developer especializado en arquitecturas de alto rendimiento y evolución técnica. Combino un profundo conocimiento técnico con una visión de negocio estratégica.",
-      "Mi enfoque se centra en el 'Pionero Pragmático': adoptar tecnologías de vanguardia como IA y Spec-driven development, pero aplicándolas de forma estable en ecosistemas masivos de microfrontends."
+    "_type": "about",
+    "highlights": {
+      "en": [
+        "Frontend team leadership",
+        "Technical evolution and technical-debt mitigation",
+        "Performance improvement strategy",
+        "AI adoption: corporate skills and AI quality thresholds"
+      ],
+      "es": [
+        "Liderazgo de equipo frontend",
+        "Evolución técnica y mitigación de deuda técnica",
+        "Estrategia de mejora de rendimiento",
+        "Adopción de IA: skills corporativas y umbrales de calidad para IA"
+      ]
+    },
+    "paragraphs": {
+      "en": [
+        "Lead Frontend Developer specialised in high-performance Angular architectures and large microfrontend ecosystems. I lead and mentor a small frontend team and coordinate with Backend and DevOps on stability, scalability and speed.",
+        "I have worked in the hotel industry since 2017: first in administration, then as a full stack developer, and since 2024 on RIU's frontend ecosystem, first as a consultant and now as Lead. That background gives me a business-oriented approach to technical decisions."
+      ],
+      "es": [
+        "Lead Frontend Developer especializado en arquitecturas Angular de alto rendimiento y grandes ecosistemas de microfrontends. Lidero y mentorizo a un pequeño equipo frontend y me coordino con Backend y DevOps en estabilidad, escalabilidad y velocidad.",
+        "Trabajo en el sector hotelero desde 2017: primero en administración, luego como desarrollador full stack y, desde 2024, en el ecosistema frontend de RIU, primero como consultor y ahora como Lead. Esa trayectoria me da un enfoque orientado a negocio en las decisiones técnicas."
+      ]
+    },
+    "title": {
+      "en": "About",
+      "es": "Sobre mí"
+    }
+  },
+  {
+    "_id": "basics",
+    "_type": "basics",
+    "availability": {
+      "en": "Based in Mallorca, Spain. Open to occasional travel and to relocating within Spain (Cantabria, La Rioja) for on-site roles.",
+      "es": "Resido en Mallorca, España. Disponible para viajes puntuales y para reubicarme dentro de España (Cantabria, La Rioja) en puestos presenciales."
+    },
+    "languages": [
+      {
+        "_key": "es",
+        "code": "es",
+        "level": {
+          "en": "Native",
+          "es": "Nativo"
+        },
+        "name": {
+          "en": "Spanish",
+          "es": "Español"
+        }
+      },
+      {
+        "_key": "ca",
+        "code": "ca",
+        "level": {
+          "en": "Native",
+          "es": "Nativo"
+        },
+        "name": {
+          "en": "Catalan",
+          "es": "Catalán"
+        }
+      },
+      {
+        "_key": "en",
+        "code": "en",
+        "level": {
+          "en": "Technical proficiency (professional and academic)",
+          "es": "Nivel técnico (profesional y académico)"
+        },
+        "name": {
+          "en": "English",
+          "es": "Inglés"
+        }
+      }
     ],
-    "highlights": [
-      "Performance-first mindset",
-      "AI-Augmented Engineering Lead",
-      "Frontend Team Leadership",
-      "Business-oriented Technical Architecture"
-    ]
+    "location": {
+      "en": "Palma de Mallorca, Spain",
+      "es": "Palma de Mallorca, España"
+    },
+    "name": "Francisco Raya",
+    "role": {
+      "en": "Lead Frontend Developer",
+      "es": "Lead Frontend Developer"
+    },
+    "status": {
+      "en": "Lead Frontend Developer @ RIU Hotels & Resorts",
+      "es": "Lead Frontend Developer @ RIU Hotels & Resorts"
+    },
+    "workMode": {
+      "en": "Remote preferred · Hybrid or on-site depending on conditions and location",
+      "es": "Preferencia remoto · Híbrido o presencial según condiciones y ubicación"
+    }
   },
   {
-    "_type": "platform",
-    "_id": "platform",
-    "title": "Platform & Architecture",
-    "bullets": [
-      "Evolución estratégica de ecosistemas de 25+ microfrontends y landings.",
-      "Estandarización de flujos mediante Proyectos Seed y servicios transversales.",
-      "Arquitectura de Observabilidad Full-stack con OpenTelemetry y Pino.",
-      "Mitigación de deuda técnica masiva y modernización de código legacy."
-    ]
+    "_id": "contact",
+    "_type": "contact",
+    "cta": {
+      "en": "Let's lead the next technical evolution together.",
+      "es": "Lideremos juntos la próxima evolución técnica."
+    },
+    "email": "xraya@outlook.es"
   },
   {
+    "_id": "edu-adm",
+    "_type": "education",
+    "details": {
+      "en": [
+        "Final grade: 8.85",
+        "Business management fundamentals",
+        "Accounting and administrative workflows"
+      ],
+      "es": [
+        "Calificación final: 8,85",
+        "Fundamentos de gestión empresarial",
+        "Contabilidad y flujos administrativos"
+      ]
+    },
+    "order": 3,
+    "org": "Ilerna",
+    "period": {
+      "en": "2015 — 2018",
+      "es": "2015 — 2018"
+    },
+    "title": {
+      "en": "Technician in Administrative Management",
+      "es": "Técnico en Gestión Administrativa"
+    }
+  },
+  {
+    "_id": "edu-dam",
+    "_type": "education",
+    "details": {
+      "en": [
+        "Final grade: 8.12",
+        "Algorithms and data structures",
+        "Desktop and mobile application development"
+      ],
+      "es": [
+        "Calificación final: 8,12",
+        "Algoritmia y estructuras de datos",
+        "Desarrollo de aplicaciones de escritorio y móviles"
+      ]
+    },
+    "order": 2,
+    "org": "Ilerna",
+    "period": {
+      "en": "2020 — 2022",
+      "es": "2020 — 2022"
+    },
+    "title": {
+      "en": "Higher Technician in Cross-platform Application Development (DAM)",
+      "es": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)"
+    }
+  },
+  {
+    "_id": "edu-daw",
+    "_type": "education",
+    "details": {
+      "en": [
+        "Modern web environments",
+        "Scalable and cloud architectures",
+        "Advanced frontend development"
+      ],
+      "es": [
+        "Entornos web modernos",
+        "Arquitecturas escalables y cloud",
+        "Desarrollo frontend avanzado"
+      ]
+    },
+    "order": 1,
+    "org": "Ilerna",
+    "period": {
+      "en": "2022 — 2023",
+      "es": "2022 — 2023"
+    },
+    "title": {
+      "en": "Higher Technician in Web Application Development (DAW)",
+      "es": "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)"
+    }
+  },
+  {
+    "_id": "exp-allsun-admin",
     "_type": "experience",
-    "_id": "exp-riu-lead",
-    "company": "RIU Hotels & Resorts",
-    "role": "Lead Frontend Developer",
-    "period": "2025 — Presente",
-    "location": "Palma de Mallorca",
-    "stack": [
-      "IA",
-      "Angular",
-      "Architecture",
-      "Spec-driven"
-    ],
-    "achievements": [
-      "Liderazgo técnico del equipo de evolución y mitigación de deuda técnica transversal.",
-      "Orquestación de estrategias de vanguardia e integración de IA (Gemini CLI) en el ciclo de vida de desarrollo.",
-      "Responsable de la estrategia de calidad y arquitectura para el ecosistema de producto web."
-    ]
-  },
-  {
-    "_type": "experience",
-    "_id": "exp-excelia-riu",
-    "company": "Excelia (for RIU Hotels)",
-    "role": "Consultant I – Software Development",
-    "period": "2024 — 2025",
-    "location": "Palma de Mallorca",
-    "stack": [
-      "Angular 18",
-      "Cypress",
-      "Jenkins",
-      "OpenTelemetry"
-    ],
-    "achievements": [
-      "Optimización sustancial de performance en operativas críticas, alcanzando niveles de excelencia en Core Web Vitals.",
-      "Implementación de observabilidad Full-stack con OpenTelemetry y logger asíncrono (Pino).",
-      "Desarrollo de Proyecto Seed (Scaffold) para estandarizar 25+ microfrontends."
-    ]
-  },
-  {
-    "_type": "experience",
-    "_id": "exp-allsun-dev",
+    "achievements": {
+      "en": [
+        "Financial and administrative control across the hotel group, before transitioning into software development."
+      ],
+      "es": [
+        "Control financiero y administrativo del grupo hotelero, antes de pasar al desarrollo de software."
+      ]
+    },
     "company": "Allsun Hotels",
-    "role": "Full Stack Developer",
-    "period": "2022 — 2024",
-    "location": "Palma de Mallorca",
+    "endDate": "2022-06",
+    "location": {
+      "en": "Palma de Mallorca",
+      "es": "Palma de Mallorca"
+    },
+    "order": 4,
+    "period": {
+      "en": "2017 — 2022",
+      "es": "2017 — 2022"
+    },
+    "role": {
+      "en": "Administrative Controller (Interventor)",
+      "es": "Interventor administrativo"
+    },
+    "stack": [],
+    "startDate": "2017-03"
+  },
+  {
+    "_id": "exp-allsun-dev",
+    "_type": "experience",
+    "achievements": {
+      "en": [
+        "Designed and delivered an in-house fixed-asset inventory platform, digitising the full asset lifecycle across 35 hotels.",
+        "Built the solution end to end: a .NET desktop app, an Angular web app and a Node.js API backed by MongoDB Atlas.",
+        "Moved from the administrative department into software development, applying first-hand knowledge of accounting and asset control to the product."
+      ],
+      "es": [
+        "Diseñé y entregué una plataforma propia de inventario de activos fijos, digitalizando todo el ciclo de vida de los activos en 35 hoteles.",
+        "Construí la solución de extremo a extremo: una app de escritorio .NET, una app web Angular y una API Node.js con MongoDB Atlas.",
+        "Pasé del departamento administrativo al desarrollo de software, aplicando al producto mi conocimiento directo de contabilidad y control de activos."
+      ]
+    },
+    "company": "Allsun Hotels",
+    "endDate": "2024-05",
+    "location": {
+      "en": "Palma de Mallorca",
+      "es": "Palma de Mallorca"
+    },
+    "order": 3,
+    "period": {
+      "en": "2022 — 2024",
+      "es": "2022 — 2024"
+    },
+    "role": {
+      "en": "Full Stack Developer",
+      "es": "Desarrollador Full Stack"
+    },
     "stack": [
       ".NET",
       "Angular",
       "Node.js",
       "MongoDB"
     ],
-    "achievements": [
-      "Digitalización completa del ciclo de vida de activos (35 hoteles) mediante plataforma propia.",
-      "Desarrollo de App Desktop (.NET), Web (Angular) y API (Node.js) con persistencia en MongoDB Atlas.",
-      "Liderazgo de la transición técnica desde el departamento administrativo."
-    ]
+    "startDate": "2022-06"
   },
   {
-    "_type": "education",
-    "_id": "edu-daw",
-    "org": "Ilerna",
-    "title": "Técnico Superior en Desarrollo de Aplicaciones Web (DAW)",
-    "period": "2022 — Presente",
-    "details": [
-      "Especialización en entornos web modernos",
-      "Arquitecturas escalables y Cloud",
-      "Desarrollo frontend avanzado"
-    ]
-  },
-  {
-    "_type": "education",
-    "_id": "edu-dam",
-    "org": "Ilerna",
-    "title": "Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)",
-    "period": "2020 — 2022",
-    "details": [
-      "Calificación final: 8.12",
-      "Algoritmia y estructuras de datos",
-      "Desarrollo de aplicaciones de escritorio y móviles"
-    ]
-  },
-  {
-    "_type": "education",
-    "_id": "edu-adm",
-    "org": "Ilerna",
-    "title": "Técnico en Gestión Administrativa",
-    "period": "2015 — 2018",
-    "details": [
-      "Calificación final: 8.85",
-      "Fundamentos de gestión empresarial",
-      "Contabilidad y flujos administrativos"
-    ]
-  },
-  {
-    "_type": "project",
-    "_id": "proj-mana-forge",
-    "name": "Mana Forge (Polyglot AI Monorepo)",
-    "description": "Ecosistema distribuido para análisis de MTG con IA (Llama 3.3), caché Redis y arquitectura políglota (Java, Python, React).",
-    "stack": [
-      "React",
-      "Spring Boot",
-      "FastAPI",
-      "Redis",
-      "Docker"
-    ],
-    "highlights": [
-      "Integración de IA estructurada con Groq",
-      "Estrategia de caché multi-nivel",
-      "Orquestación completa con Docker Compose"
-    ],
-    "links": [
-      {
-        "label": "Repo",
-        "href": "https://github.com/valanhyr/mana-forge-app"
-      }
-    ]
-  },
-  {
-    "_type": "project",
-    "_id": "proj-valanhyr",
-    "name": "Valanhyr Portfolio Engine",
-    "description": "Motor de portfolio de alto rendimiento basado en APIs nativas (Web Components, Shadow DOM).",
-    "stack": [
-      "Web Components",
-      "Vanilla JS",
-      "Shadow DOM",
-      "AI-Spec"
-    ],
-    "highlights": [
-      "Zero-dependency architecture",
-      "Spec-driven development via Gemini CLI",
-      "High-fidelity Canvas Particle Graph"
-    ],
-    "links": [
-      {
-        "label": "Repo",
-        "href": "#"
-      }
-    ]
-  },
-  {
-    "_type": "contact",
-    "_id": "contact",
-    "email": "xraya@outlook.es",
-    "cta": "Lideremos la próxima evolución técnica juntos."
-  },
-  {
-    "_type": "graphSettings",
-    "_id": "graph-settings",
-    "palette": {
-      "frontend": "#00ffff",
-      "backend": "#ff00ff",
-      "tools": "#7a00ff",
-      "ai": "#00ffcc"
+    "_id": "exp-excelia-riu",
+    "_type": "experience",
+    "achievements": {
+      "en": [
+        "Joined RIU Hotels through Excelia, consulting on its frontend ecosystem and starting the path that led to my current Lead role.",
+        "Optimised performance of critical flows, reaching good Core Web Vitals.",
+        "Implemented full-stack observability with OpenTelemetry and an asynchronous Pino logger.",
+        "Built a Seed project (scaffold) to standardise 25+ microfrontends."
+      ],
+      "es": [
+        "Me incorporé a RIU Hotels a través de Excelia, como consultor de su ecosistema frontend, iniciando el camino que me llevó a mi puesto actual de Lead.",
+        "Optimicé el rendimiento de flujos críticos, alcanzando buenos Core Web Vitals.",
+        "Implementé observabilidad full-stack con OpenTelemetry y un logger Pino asíncrono.",
+        "Construí un proyecto Seed (scaffold) para estandarizar más de 25 microfrontends."
+      ]
     },
+    "company": "Excelia (for RIU Hotels)",
+    "endDate": "2025-03",
+    "location": {
+      "en": "Palma de Mallorca",
+      "es": "Palma de Mallorca"
+    },
+    "order": 2,
+    "period": {
+      "en": "2024 — 2025",
+      "es": "2024 — 2025"
+    },
+    "role": {
+      "en": "Consultant I – Software Development",
+      "es": "Consultor I – Desarrollo de Software"
+    },
+    "stack": [
+      "Angular",
+      "Cypress",
+      "Jenkins",
+      "OpenTelemetry",
+      "Pino"
+    ],
+    "startDate": "2024-05"
+  },
+  {
+    "_id": "exp-riu-lead",
+    "_type": "experience",
+    "achievements": {
+      "en": [
+        "Led performance improvement on heavy frontends, raising Lighthouse performance scores from ~60 to ~90.",
+        "Led technical-debt mitigation by migrating Angular 16 → 19 → 20 → 22 across the product ecosystem.",
+        "Created a shared Angular services library for all frontends and microfrontends, and actively contribute to the shared styles and components library.",
+        "Make architecture decisions and recommend BFF changes to improve stability, scalability and page speed.",
+        "Led AI adoption: corporate AI skills, prompting standards and Lighthouse-based quality thresholds for AI-generated code, resulting in better code, more unit and e2e tests and unified corporate standards.",
+        "Lead and mentor the frontend team, setting technical direction and quality standards, and coordinate with Backend and DevOps on cross-department improvements."
+      ],
+      "es": [
+        "Lideré la mejora de rendimiento en frontends pesados, elevando la puntuación de rendimiento de Lighthouse de ~60 a ~90.",
+        "Lideré la mitigación de deuda técnica migrando Angular 16 → 19 → 20 → 22 en todo el ecosistema de producto.",
+        "Creé una librería de servicios Angular compartidos para todos los frontends y microfrontends, y contribuyo activamente a la librería de estilos y componentes compartidos.",
+        "Tomo decisiones de arquitectura y recomiendo cambios en el BFF para mejorar la estabilidad, la escalabilidad y la velocidad de carga.",
+        "Lideré la adopción de IA: skills corporativas de IA, estándares de prompting y umbrales de calidad basados en Lighthouse para el código generado con IA, con mejor código, más tests unitarios y e2e y estándares corporativos unificados.",
+        "Lidero y mentorizo al equipo frontend, definiendo la dirección técnica y los estándares de calidad, y me coordino con Backend y DevOps en mejoras transversales."
+      ]
+    },
+    "company": "RIU Hotels & Resorts",
+    "location": {
+      "en": "Spain (on-site)",
+      "es": "España (presencial)"
+    },
+    "order": 1,
+    "period": {
+      "en": "2025 — Present",
+      "es": "2025 — Actualidad"
+    },
+    "role": {
+      "en": "Lead Frontend Developer",
+      "es": "Lead Frontend Developer"
+    },
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "Performance Optimization",
+      "Gemini CLI",
+      "Spec-driven Development",
+      "Microfrontends"
+    ],
+    "startDate": "2025-03"
+  },
+  {
+    "_id": "graphSettings",
+    "_type": "graphSettings",
     "groups": {
-      "frontend": [
-        "Angular",
-        "TypeScript",
-        "Signals",
-        "Web Components",
-        "Tailwind",
-        "JS (ES6+)"
+      "ai": [
+        "Gemini CLI",
+        "Spec-driven Development",
+        "Corporate Prompt Engineering"
       ],
       "backend": [
         "Node.js",
@@ -283,181 +351,552 @@
         "MongoDB",
         "BFF"
       ],
-      "ai": [
-        "Gemini CLI",
-        "Spec-driven",
-        "Prompt Eng.",
-        "Automation"
+      "frontend": [
+        "Angular",
+        "TypeScript",
+        "Signals",
+        "Web Components",
+        "Tailwind",
+        "JavaScript"
       ],
       "tools": [
         "OpenTelemetry",
         "Pino",
-        "Performance",
-        "Testing",
+        "Performance Optimization",
+        "AI-assisted Testing",
         "Docker",
-        "Jenkins"
+        "Jenkins",
+        "CI/CD Automation"
       ]
+    },
+    "palette": {
+      "ai": "#00ffcc",
+      "backend": "#ff00ff",
+      "frontend": "#00ffff",
+      "tools": "#7a00ff"
     }
   },
   {
-    "_type": "skill",
-    "_id": "s-js",
-    "name": "JavaScript (ES6+)",
-    "group": "frontend",
-    "level": "core"
+    "_id": "hero",
+    "_type": "hero",
+    "headline": {
+      "en": "Frontend Leadership, Performance and Applied AI",
+      "es": "Liderazgo Frontend, Rendimiento e IA Aplicada"
+    },
+    "primaryCta": {
+      "href": "#experience",
+      "label": {
+        "en": "View experience",
+        "es": "Ver experiencia"
+      }
+    },
+    "proofs": {
+      "en": [
+        "Raised Lighthouse performance scores from ~60 to ~90 on heavy frontends",
+        "Led Angular 16 → 22 migrations and a shared services library for all frontends",
+        "AI-augmented engineering: corporate AI skills and quality thresholds for generated code"
+      ],
+      "es": [
+        "Mejora de la puntuación de rendimiento de Lighthouse de ~60 a ~90 en frontends pesados",
+        "Liderazgo de las migraciones de Angular 16 → 22 y de una librería de servicios compartidos para todos los frontends",
+        "Ingeniería aumentada con IA: skills corporativas de IA y umbrales de calidad para el código generado"
+      ]
+    },
+    "secondaryCta": {
+      "href": "#projects",
+      "label": {
+        "en": "Projects",
+        "es": "Proyectos"
+      }
+    },
+    "subheadline": {
+      "en": "Lead Frontend Developer leading a frontend team, technical-debt mitigation, performance strategy and AI adoption across large microfrontend ecosystems.",
+      "es": "Lead Frontend Developer al frente de un equipo frontend, con foco en mitigación de deuda técnica, estrategia de rendimiento y adopción de IA en grandes ecosistemas de microfrontends."
+    }
   },
   {
-    "_type": "skill",
-    "_id": "s-ts",
-    "name": "TypeScript",
-    "group": "frontend",
-    "level": "top"
+    "_id": "832ddf04-fba8-409b-91d5-fb7e9d5294d9",
+    "_type": "link",
+    "href": "mailto:xraya@outlook.es",
+    "label": "Email",
+    "order": 1
   },
   {
+    "_id": "link-github",
+    "_type": "link",
+    "href": "https://github.com/valanhyr",
+    "label": "GitHub",
+    "order": 3
+  },
+  {
+    "_id": "link-linkedin",
+    "_type": "link",
+    "href": "https://www.linkedin.com/in/francisco-jose-raya-carmona",
+    "label": "LinkedIn",
+    "order": 2
+  },
+  {
+    "_id": "link-whatsapp",
+    "_type": "link",
+    "href": "https://wa.me/34619464153",
+    "label": "WhatsApp",
+    "order": 4
+  },
+  {
+    "_id": "nav-about",
+    "_type": "navItem",
+    "href": "#about",
+    "label": {
+      "en": "About",
+      "es": "Sobre mí"
+    },
+    "order": 2
+  },
+  {
+    "_id": "nav-contact",
+    "_type": "navItem",
+    "href": "#contact",
+    "label": {
+      "en": "Contact",
+      "es": "Contacto"
+    },
+    "order": 8
+  },
+  {
+    "_id": "nav-education",
+    "_type": "navItem",
+    "href": "#education",
+    "label": {
+      "en": "Education",
+      "es": "Formación"
+    },
+    "order": 7
+  },
+  {
+    "_id": "nav-experience",
+    "_type": "navItem",
+    "href": "#experience",
+    "label": {
+      "en": "Experience",
+      "es": "Experiencia"
+    },
+    "order": 5
+  },
+  {
+    "_id": "nav-home",
+    "_type": "navItem",
+    "href": "#top",
+    "label": {
+      "en": "Home",
+      "es": "Inicio"
+    },
+    "order": 1
+  },
+  {
+    "_id": "nav-platform",
+    "_type": "navItem",
+    "href": "#platform",
+    "label": {
+      "en": "Platform",
+      "es": "Plataforma"
+    },
+    "order": 3
+  },
+  {
+    "_id": "nav-projects",
+    "_type": "navItem",
+    "href": "#projects",
+    "label": {
+      "en": "Projects",
+      "es": "Proyectos"
+    },
+    "order": 6
+  },
+  {
+    "_id": "nav-skills",
+    "_type": "navItem",
+    "href": "#skills",
+    "label": {
+      "en": "Skills",
+      "es": "Skills"
+    },
+    "order": 4
+  },
+  {
+    "_id": "platform",
+    "_type": "platform",
+    "bullets": {
+      "en": [
+        "Evolution of an ecosystem of 25+ microfrontends and landing pages.",
+        "Shared Angular services library and active contribution to the shared styles and components library.",
+        "Workflow standardisation through Seed projects.",
+        "Full-stack observability with OpenTelemetry and Pino.",
+        "Architecture decisions and BFF recommendations for stability and scalability.",
+        "Legacy modernisation and technical-debt mitigation, including Angular 16 → 22 migrations."
+      ],
+      "es": [
+        "Evolución de un ecosistema de más de 25 microfrontends y landing pages.",
+        "Librería de servicios Angular compartidos y contribución activa a la librería de estilos y componentes compartidos.",
+        "Estandarización de flujos de trabajo mediante proyectos Seed.",
+        "Observabilidad full-stack con OpenTelemetry y Pino.",
+        "Decisiones de arquitectura y recomendaciones de BFF para estabilidad y escalabilidad.",
+        "Modernización de código legacy y mitigación de deuda técnica, incluidas migraciones de Angular 16 → 22."
+      ]
+    },
+    "title": {
+      "en": "Platform & Architecture",
+      "es": "Plataforma y Arquitectura"
+    }
+  },
+  {
+    "_id": "proj-mana-forge",
+    "_type": "project",
+    "description": {
+      "en": "Distributed ecosystem for MTG analysis with AI (Llama 3.3), Redis caching and a polyglot architecture (Java, Python, React).",
+      "es": "Ecosistema distribuido para el análisis de MTG con IA (Llama 3.3), caché Redis y arquitectura políglota (Java, Python, React)."
+    },
+    "highlights": {
+      "en": [
+        "99 users",
+        "Structured AI integration with Groq",
+        "Multi-level caching strategy",
+        "Full orchestration with Docker Compose"
+      ],
+      "es": [
+        "99 usuarios",
+        "Integración estructurada de IA con Groq",
+        "Estrategia de caché multinivel",
+        "Orquestación completa con Docker Compose"
+      ]
+    },
+    "links": [
+      {
+        "_key": "diy7482g",
+        "href": "https://github.com/valanhyr/mana-forge-app",
+        "label": {
+          "en": "Github",
+          "es": "Github"
+        }
+      },
+      {
+        "_key": "07115e31462b",
+        "href": "https://mana-forge.com",
+        "label": {
+          "en": "Web",
+          "es": "Web"
+        }
+      }
+    ],
+    "name": "Mana Forge (Polyglot AI Monorepo)",
+    "order": 2,
+    "stack": [
+      "React",
+      "Spring Boot",
+      "FastAPI",
+      "Redis",
+      "Docker"
+    ],
+    "title": "mana-forge"
+  },
+  {
+    "_id": "proj-riu",
+    "_type": "project",
+    "description": {
+      "en": "Corporate booking and marketing web ecosystem of a global hotel group, built as 25+ Angular microfrontends and landing pages.",
+      "es": "Ecosistema web corporativo de reservas y marketing de un grupo hotelero global, construido con más de 25 microfrontends Angular y landing pages."
+    },
+    "highlights": {
+      "en": [
+        "Lighthouse performance raised from ~60 to ~90 on heavy frontends",
+        "Angular migrations 16 → 22 and a shared services library",
+        "Full-stack observability with OpenTelemetry and Pino"
+      ],
+      "es": [
+        "Rendimiento de Lighthouse elevado de ~60 a ~90 en frontends pesados",
+        "Migraciones de Angular 16 → 22 y una librería de servicios compartidos",
+        "Observabilidad full-stack con OpenTelemetry y Pino"
+      ]
+    },
+    "links": [
+      {
+        "_key": "riuweb",
+        "href": "https://www.riu.com",
+        "label": {
+          "en": "Web",
+          "es": "Web"
+        }
+      }
+    ],
+    "name": "RIU Hotels & Resorts Web Platform",
+    "order": 1,
+    "stack": [
+      "Angular",
+      "TypeScript",
+      "Microfrontends",
+      "OpenTelemetry",
+      "Pino",
+      "Jenkins",
+      "Cypress"
+    ],
+    "title": "riu-com"
+  },
+  {
+    "_id": "proj-valanhyr",
+    "_type": "project",
+    "description": {
+      "en": "High-performance portfolio built with native Web Components and AI-driven Spec-driven development.",
+      "es": "Portfolio de alto rendimiento construido con Web Components nativos y desarrollo Spec-driven asistido por IA."
+    },
+    "highlights": {
+      "en": [
+        "Zero-dependency vanilla architecture built with native Web Components",
+        "Lighthouse: 99 performance, 100 best practices, 100 SEO",
+        "Spec-driven development via Gemini CLI",
+        "High-fidelity canvas particle graph"
+      ],
+      "es": [
+        "Arquitectura vanilla sin dependencias construida con Web Components nativos",
+        "Lighthouse: 99 en rendimiento, 100 en buenas prácticas, 100 en SEO",
+        "Desarrollo Spec-driven con Gemini CLI",
+        "Grafo de partículas en canvas de alta fidelidad"
+      ]
+    },
+    "links": [
+      {
+        "_key": "fe887312a495",
+        "href": "https://github.com/valanhyr/valanhyr",
+        "label": {
+          "en": "Github",
+          "es": "Github"
+        }
+      },
+      {
+        "_key": "eba8dc49f843",
+        "href": "https://valanhyr.pages.dev",
+        "label": {
+          "en": "Web",
+          "es": "Web"
+        }
+      }
+    ],
+    "name": "Valanhyr Portfolio Engine",
+    "order": 3,
+    "stack": [
+      "Web Components",
+      "Vanilla JS",
+      "Shadow DOM",
+      "AI-Spec"
+    ],
+    "title": "cv-vanilla"
+  },
+  {
+    "_id": "54467d82-617c-41ed-9da7-6dcdff835558",
     "_type": "skill",
+    "group": "frontend",
+    "level": "advanced",
+    "name": "React"
+  },
+  {
+    "_id": "dff3b04b-aae7-475f-835e-19f1419c4b7d",
+    "_type": "skill",
+    "group": "backend",
+    "level": "advanced",
+    "name": "Node.js"
+  },
+  {
+    "_id": "f5d71861-cac6-49e2-8a2a-5d3b3a0b1aa1",
+    "_type": "skill",
+    "group": "tools",
+    "level": "intermediate",
+    "name": "GitHub Actions"
+  },
+  {
+    "_id": "s-aitest",
+    "_type": "skill",
+    "group": "tools",
+    "level": "intermediate",
+    "name": "AI-assisted Testing"
+  },
+  {
     "_id": "s-ang",
-    "name": "Angular (v16-v20)",
+    "_type": "skill",
     "group": "frontend",
-    "level": "top"
+    "level": "top",
+    "name": "Angular"
   },
   {
-    "_type": "skill",
-    "_id": "s-sig",
-    "name": "Signals / RxJS",
-    "group": "frontend",
-    "level": "top"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-wc",
-    "name": "Web Components",
-    "group": "frontend",
-    "level": "platform"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-tw",
-    "name": "Tailwind CSS",
-    "group": "frontend",
-    "level": "platform"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-node",
-    "name": "Node.js",
-    "group": "backend",
-    "level": "core"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-sb",
-    "name": "Spring Boot",
-    "group": "backend",
-    "level": "core"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-fast",
-    "name": "FastAPI",
-    "group": "backend",
-    "level": "core"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-redis",
-    "name": "Redis",
-    "group": "backend",
-    "level": "platform"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-mongo",
-    "name": "MongoDB",
-    "group": "backend",
-    "level": "platform"
-  },
-  {
-    "_type": "skill",
     "_id": "s-bff",
-    "name": "BFF Architecture",
+    "_type": "skill",
     "group": "backend",
-    "level": "platform"
+    "level": "intermediate",
+    "name": "BFF"
   },
   {
+    "_id": "s-cicd",
     "_type": "skill",
+    "group": "tools",
+    "level": "basic",
+    "name": "CI/CD Automation"
+  },
+  {
+    "_id": "s-cy",
+    "_type": "skill",
+    "group": "tools",
+    "level": "advanced",
+    "name": "Cypress"
+  },
+  {
+    "_id": "s-debt",
+    "_type": "skill",
+    "group": "tools",
+    "level": "advanced",
+    "name": "Technical Debt Management"
+  },
+  {
+    "_id": "s-docker",
+    "_type": "skill",
+    "group": "tools",
+    "level": "basic",
+    "name": "Docker"
+  },
+  {
+    "_id": "s-dotnet",
+    "_type": "skill",
+    "group": "backend",
+    "level": "intermediate",
+    "name": ".NET"
+  },
+  {
+    "_id": "s-fastapi",
+    "_type": "skill",
+    "group": "backend",
+    "level": "basic",
+    "name": "FastAPI"
+  },
+  {
     "_id": "s-gem",
-    "name": "Gemini CLI Ent.",
+    "_type": "skill",
     "group": "ai",
-    "level": "top"
+    "level": "advanced",
+    "name": "Gemini CLI"
   },
   {
+    "_id": "s-jenk",
     "_type": "skill",
-    "_id": "s-spec",
-    "name": "Spec-driven Dev",
-    "group": "ai",
-    "level": "top"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-prompt",
-    "name": "Advanced Prompting",
-    "group": "ai",
-    "level": "platform"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-auto",
-    "name": "AI Automation",
-    "group": "ai",
-    "level": "platform"
-  },
-  {
-    "_type": "skill",
-    "_id": "s-otel",
-    "name": "OpenTelemetry",
     "group": "tools",
-    "level": "core"
+    "level": "intermediate",
+    "name": "Jenkins"
   },
   {
+    "_id": "s-js",
     "_type": "skill",
-    "_id": "s-pino",
-    "name": "Pino Logger",
-    "group": "tools",
-    "level": "core"
+    "group": "frontend",
+    "level": "advanced",
+    "name": "JavaScript"
   },
   {
-    "_type": "skill",
-    "_id": "s-perf",
-    "name": "Perf. Optimization",
-    "group": "tools",
-    "level": "top"
-  },
-  {
-    "_type": "skill",
     "_id": "s-lead",
-    "name": "Technical Leadership",
+    "_type": "skill",
     "group": "tools",
-    "level": "top"
+    "level": "top",
+    "name": "Technical Leadership"
   },
   {
+    "_id": "s-mfe",
     "_type": "skill",
-    "_id": "s-dd",
-    "name": "Datadog",
-    "group": "tools",
-    "level": "platform"
+    "group": "frontend",
+    "level": "top",
+    "name": "Microfrontends"
   },
   {
+    "_id": "s-mongo",
     "_type": "skill",
-    "_id": "s-dock",
-    "name": "Docker",
-    "group": "tools",
-    "level": "platform"
+    "group": "backend",
+    "level": "intermediate",
+    "name": "MongoDB"
   },
   {
+    "_id": "s-otel",
     "_type": "skill",
-    "_id": "s-test",
-    "name": "Cypress/Playwright",
     "group": "tools",
-    "level": "platform"
+    "level": "advanced",
+    "name": "OpenTelemetry"
+  },
+  {
+    "_id": "s-perf",
+    "_type": "skill",
+    "group": "tools",
+    "level": "top",
+    "name": "Performance Optimization"
+  },
+  {
+    "_id": "s-pino",
+    "_type": "skill",
+    "group": "tools",
+    "level": "intermediate",
+    "name": "Pino"
+  },
+  {
+    "_id": "s-prompt",
+    "_type": "skill",
+    "group": "ai",
+    "level": "advanced",
+    "name": "Corporate Prompt Engineering"
+  },
+  {
+    "_id": "s-redis",
+    "_type": "skill",
+    "group": "backend",
+    "level": "basic",
+    "name": "Redis"
+  },
+  {
+    "_id": "s-sig",
+    "_type": "skill",
+    "group": "frontend",
+    "level": "advanced",
+    "name": "RxJS"
+  },
+  {
+    "_id": "s-signals",
+    "_type": "skill",
+    "group": "frontend",
+    "level": "advanced",
+    "name": "Signals"
+  },
+  {
+    "_id": "s-spec",
+    "_type": "skill",
+    "group": "ai",
+    "level": "advanced",
+    "name": "Spec-driven Development"
+  },
+  {
+    "_id": "s-spring",
+    "_type": "skill",
+    "group": "backend",
+    "level": "basic",
+    "name": "Spring Boot"
+  },
+  {
+    "_id": "s-tailwind",
+    "_type": "skill",
+    "group": "frontend",
+    "level": "basic",
+    "name": "Tailwind"
+  },
+  {
+    "_id": "s-ts",
+    "_type": "skill",
+    "group": "frontend",
+    "level": "top",
+    "name": "TypeScript"
+  },
+  {
+    "_id": "s-wc",
+    "_type": "skill",
+    "group": "frontend",
+    "level": "advanced",
+    "name": "Web Components"
   }
 ]

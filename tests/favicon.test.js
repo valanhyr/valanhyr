@@ -13,9 +13,9 @@ test('favicon assets and <link rel="icon"> tags exist', () => {
   const index = read('index.html');
 
   // Tags + order (SVG variants first, ICO fallback last)
-  const iDark = index.indexOf('href="favicon-dark.svg"');
-  const iLight = index.indexOf('href="favicon-light.svg"');
-  const iIco = index.indexOf('href="favicon.ico"');
+  const iDark = index.indexOf('href="/favicon-dark.svg"');
+  const iLight = index.indexOf('href="/favicon-light.svg"');
+  const iIco = index.indexOf('href="/favicon.ico"');
 
   assert.ok(iDark !== -1, 'Missing favicon-dark.svg <link rel="icon">');
   assert.ok(iLight !== -1, 'Missing favicon-light.svg <link rel="icon">');

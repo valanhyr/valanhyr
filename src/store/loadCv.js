@@ -1,7 +1,8 @@
 import { store } from './state.js';
 import { SanityService } from '../services/SanityService.js';
+import { localize } from '../i18n/index.js';
 
-const LOCAL_CV_PATH = './src/store/cv.json';
+const LOCAL_CV_PATH = '/src/store/cv.json';
 
 async function loadLocalCv() {
     const res = await fetch(LOCAL_CV_PATH, { cache: 'no-cache' });
@@ -24,6 +25,7 @@ function normalizeProjects(projects) {
 function normalizeCvDocs(docs) {
     const source = Array.isArray(docs) ? docs : [];
     const byType = (t) => source.filter(d => d?._type === t);
+    const byOrder = (t) => byType(t).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     const first = (t) => byType(t)[0] || null;
 
     return {
@@ -32,11 +34,11 @@ function normalizeCvDocs(docs) {
         platform: first('platform'),
         about: first('about'),
         contact: first('contact'),
-        navigation: byType('navItem'),
-        links: byType('link'),
-        education: byType('education'),
-        experience: byType('experience'),
-        projects: normalizeProjects(byType('project')),
+        navigation: byOrder('navItem'),
+        links: byOrder('link'),
+        education: byOrder('education'),
+        experience: byOrder('experience'),
+        projects: normalizeProjects(byOrder('project')),
         skills: byType('skill'),
         // Used by ParticleGraph: expects cv.graph.palette / cv.graph.groups.
         graph: first('graphSettings')
@@ -48,10 +50,11 @@ function normalizeCvDocs(docs) {
  *
  * - If window.__SANITY__ is configured, fetches from real Sanity.
  * - Otherwise falls back to src/store/cv.json.
+ * - Localized fields ({ en, es }) are resolved to `lang` (defaults to store.state.lang).
  *
  * Kept out of component connectedCallback() so Node tests can import components without IO.
  */
-export async function loadCv() {
+export async function loadCv(lang = store.state.lang) {
     try {
         let cv;
 
@@ -82,6 +85,8 @@ export async function loadCv() {
         } else {
             cv = await loadLocalCv();
         }
+
+        cv = localize(cv, lang);
 
         store.state.cv = cv;
         return cv;

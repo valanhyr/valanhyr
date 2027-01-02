@@ -1,5 +1,6 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t } from '../../i18n/index.js';
 
 export class CvAbout extends BaseComponent {
     connectedCallback() {
@@ -34,7 +35,7 @@ export class CvAbout extends BaseComponent {
     }
 
     #render(data = {}) {
-        const title = data.title ?? 'About';
+        const title = data.title ?? t('about.title');
         const paragraphs = Array.isArray(data.paragraphs) ? data.paragraphs : [
             'Write a short summary about your profile, values, and what you enjoy building.',
             'Keep it clear, specific, and impact-focused.'
@@ -87,10 +88,10 @@ export class CvAbout extends BaseComponent {
                 }
             </style>
 
-            <section id="about" aria-label="About">
+            <section id="about" aria-label="${title}">
                 <div class="top">
                     <h2>${title}</h2>
-                    <div class="hint">CV / Summary</div>
+                    <div class="hint">${t('about.hint')}</div>
                 </div>
 
                 <div class="grid">

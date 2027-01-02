@@ -1,5 +1,6 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t, pathForLang, SUPPORTED_LANGS } from '../../i18n/index.js';
 
 export class AppNavbar extends BaseComponent {
     constructor() {
@@ -222,31 +223,32 @@ export class AppNavbar extends BaseComponent {
         const nav = Array.isArray(cv?.navigation) && cv.navigation.length
             ? cv.navigation
             : [
-                { label: 'Home', href: '#top' },
-                { label: 'About', href: '#about' },
-                { label: 'Skills', href: '#skills' },
-                { label: 'Experience', href: '#experience' },
-                { label: 'Projects', href: '#projects' },
-                { label: 'Education', href: '#education' },
-                { label: 'Contact', href: '#contact' }
+                { label: t('nav.home'), href: '#top' },
+                { label: t('nav.about'), href: '#about' },
+                { label: t('nav.skills'), href: '#skills' },
+                { label: t('nav.experience'), href: '#experience' },
+                { label: t('nav.projects'), href: '#projects' },
+                { label: t('nav.education'), href: '#education' },
+                { label: t('nav.contact'), href: '#contact' }
             ];
 
         const menuOpen = this._menuOpen;
         const themeIsDark = this._theme === 'dark';
+        const otherLang = SUPPORTED_LANGS.find(l => l !== store.state.lang) ?? 'en';
 
         this._nav = nav;
 
         const themeToggle = `
-            <label class="themeToggle" title="Toggle dark mode">
-                <input data-theme-toggle type="checkbox" ${themeIsDark ? 'checked' : ''} aria-label="Toggle dark mode" />
-                <span class="toggleText">Dark</span>
+            <label class="themeToggle" title="${t('ui.toggleDark')}">
+                <input data-theme-toggle type="checkbox" ${themeIsDark ? 'checked' : ''} aria-label="${t('ui.toggleDark')}" />
+                <span class="toggleText">${t('ui.dark')}</span>
             </label>
         `;
 
         const themeToggleCompact = `
-            <label class="themeToggle compact" title="Toggle dark mode">
-                <input data-theme-toggle type="checkbox" ${themeIsDark ? 'checked' : ''} aria-label="Toggle dark mode" />
-                <span class="toggleText">Dark</span>
+            <label class="themeToggle compact" title="${t('ui.toggleDark')}">
+                <input data-theme-toggle type="checkbox" ${themeIsDark ? 'checked' : ''} aria-label="${t('ui.toggleDark')}" />
+                <span class="toggleText">${t('ui.dark')}</span>
             </label>
         `;
 
@@ -341,6 +343,13 @@ export class AppNavbar extends BaseComponent {
                     color: var(--primary);
                     background: rgba(0, 255, 204, 0.1);
                     box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+                }
+
+                .langSwitch {
+                    border: 1px solid var(--glass-border);
+                    padding: 0.35rem 0.7rem;
+                    font-size: 0.75rem;
+                    letter-spacing: 0.08em;
                 }
 
                 .themeToggle {
@@ -508,26 +517,28 @@ export class AppNavbar extends BaseComponent {
                     </div>
 
                     <div class="actions">
-                        <nav class="desktopNav" aria-label="Primary">
+                        <nav class="desktopNav" aria-label="${t('ui.navPrimary')}">
                             ${nav.map(item => `<a href="${item.href}">${item.label}</a>`).join('')}
                         </nav>
                         
                         ${themeToggle}
 
-                        <button class="menuBtn" type="button" aria-label="Menu" aria-expanded="${menuOpen ? 'true' : 'false'}" aria-controls="mobileMenu">☰</button>
+                        <a class="langSwitch" href="${pathForLang(otherLang)}" hreflang="${otherLang}" lang="${otherLang}" title="${t('ui.langTitle')}" aria-label="${t('ui.langTitle')}">${t('ui.langLabel')}</a>
+
+                        <button class="menuBtn" type="button" aria-label="${t('ui.menu')}" aria-expanded="${menuOpen ? 'true' : 'false'}" aria-controls="mobileMenu">☰</button>
                     </div>
                 </div>
 
                 <div class="backdrop" data-open="${menuOpen ? 'true' : 'false'}" ${menuOpen ? '' : 'inert'}>
-                    <aside class="drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu">
+                    <aside class="drawer" id="mobileMenu" role="dialog" aria-modal="true" aria-label="${t('ui.menu')}">
                         <div class="drawerTop">
-                            <div class="drawerTitle">Menu</div>
+                            <div class="drawerTitle">${t('ui.menu')}</div>
                             <div class="drawerActions">
                                 ${themeToggleCompact}
-                                <button class="closeBtn" type="button" aria-label="Close menu">✕</button>
+                                <button class="closeBtn" type="button" aria-label="${t('ui.closeMenu')}">✕</button>
                             </div>
                         </div>
-                        <nav class="mobileNav" aria-label="Primary mobile">
+                        <nav class="mobileNav" aria-label="${t('ui.navPrimaryMobile')}">
                             ${nav.map(item => `<a href="${item.href}">${item.label}</a>`).join('')}
                         </nav>
                     </aside>

@@ -1,5 +1,6 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t } from '../../i18n/index.js';
 
 export class CvProjects extends BaseComponent {
     connectedCallback() {
@@ -219,10 +220,10 @@ export class CvProjects extends BaseComponent {
                 }
             </style>
 
-            <section id="projects" aria-label="Projects">
+            <section id="projects" aria-label="${t('projects.title')}">
                 <div class="top">
-                    <h2>Projects</h2>
-                    <div class="hint">CV // System Portfolio</div>
+                    <h2>${t('projects.title')}</h2>
+                    <div class="hint">${t('projects.hint')}</div>
                 </div>
 
                 <div class="accordion">
@@ -233,7 +234,7 @@ export class CvProjects extends BaseComponent {
 
                         return `
                             <div class="project-card ${index === 0 ? 'active' : ''}" onclick="this.parentElement.querySelectorAll('.project-card').forEach(c => c.classList.remove('active')); this.classList.add('active')">
-                                <div class="card-label">PROJECT ${String(index + 1).padStart(2, '0')}</div>
+                                <div class="card-label">${t('projects.label')} ${String(index + 1).padStart(2, '0')}</div>
                                 <div class="card-bg" ${bgStyle}></div>
                                 <div class="card-content">
                                     <h3>${title}</h3>

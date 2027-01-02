@@ -1,6 +1,7 @@
 // src/components/sections/CvPlatform.js
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t } from '../../i18n/index.js';
 
 export class CvPlatform extends BaseComponent {
     connectedCallback() {
@@ -135,10 +136,10 @@ export class CvPlatform extends BaseComponent {
                 }
             </style>
 
-            <section id="platform" aria-label="Platform and Architecture">
+            <section id="platform" aria-label="${title}">
                 <div class="top">
                     <h2>${title}</h2>
-                    <div class="hint">CV // System Architecture</div>
+                    <div class="hint">${t('platform.hint')}</div>
                 </div>
 
                 <div class="blueprint">

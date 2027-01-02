@@ -16,13 +16,19 @@ import './src/components/sections/CvEducation.js';
 import './src/components/sections/CvContact.js';
 
 import { loadCv } from './src/store/loadCv.js';
+import { store } from './src/store/state.js';
+import { langFromPath } from './src/i18n/index.js';
 import { registerWebMcp } from './src/services/webmcp.js';
 
 const app = document.getElementById('app');
 
 async function init() {
+    const lang = langFromPath(globalThis.location?.pathname);
+    store.state.lang = lang;
+    document.documentElement.lang = lang;
+
     // Load data early so header/hero can render from JSON.
-    const cv = await loadCv();
+    const cv = await loadCv(lang);
     updateStructuredData(cv);
     registerWebMcp(cv);
 

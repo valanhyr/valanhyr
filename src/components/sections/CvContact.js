@@ -1,5 +1,6 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t } from '../../i18n/index.js';
 
 export class CvContact extends BaseComponent {
     connectedCallback() {
@@ -72,10 +73,10 @@ export class CvContact extends BaseComponent {
                 }
             </style>
 
-            <section id="contact" aria-label="Contact">
+            <section id="contact" aria-label="${t('contact.title')}">
                 <div class="top">
-                    <h2>Contact</h2>
-                    <div class="hint">CV // System Reach-out</div>
+                    <h2>${t('contact.title')}</h2>
+                    <div class="hint">${t('contact.hint')}</div>
                 </div>
 
                 <div class="grid">
@@ -83,12 +84,12 @@ export class CvContact extends BaseComponent {
                         <div class="stack">
                             <div class="cta">${cta}</div>
                             <div>
-                                <div class="label">Primary Channel</div>
+                                <div class="label">${t('contact.primaryChannel')}</div>
                                 <div class="email-val">${email}</div>
                             </div>
                             <div class="row">
-                                <ui-button variant="primary" href="mailto:${email}" target="_blank" rel="noopener noreferrer">Send Transmission</ui-button>
-                                <ui-button href="/Francisco-Raya-CV.pdf" download="Francisco-Raya-CV.pdf">Download CV</ui-button>
+                                <ui-button variant="primary" href="mailto:${email}" target="_blank" rel="noopener noreferrer">${t('contact.send')}</ui-button>
+                                <ui-button href="/Francisco-Raya-CV.pdf" download="Francisco-Raya-CV.pdf">${t('hero.downloadCv')}</ui-button>
                             </div>
                         </div>
                     </ui-card>
@@ -96,7 +97,7 @@ export class CvContact extends BaseComponent {
                     <ui-card surface="2">
                         <div class="stack">
                             <div>
-                                <div class="label">Technical Links</div>
+                                <div class="label">${t('contact.links')}</div>
                                 <div class="row" style="margin-top: 0.5rem;">
                                     ${(Array.isArray(cv?.links) ? cv.links : []).slice(0, 4).map(l => {
                                         const rawHref = String(l?.href || '');
@@ -109,13 +110,13 @@ export class CvContact extends BaseComponent {
                             </div>
                             ${cv?.basics?.workMode || cv?.basics?.availability ? `
                             <div>
-                                <div class="label">Work Preferences</div>
+                                <div class="label">${t('contact.workPreferences')}</div>
                                 ${cv.basics.workMode ? `<div class="email-val">${cv.basics.workMode}</div>` : ''}
                                 ${cv.basics.availability ? `<div style="opacity:0.75; font-size:0.9rem; margin-top:0.25rem;">${cv.basics.availability}</div>` : ''}
                             </div>` : ''}
                             ${Array.isArray(cv?.basics?.languages) && cv.basics.languages.length ? `
                             <div>
-                                <div class="label">Languages</div>
+                                <div class="label">${t('contact.languages')}</div>
                                 <div style="font-size:0.9rem;">${cv.basics.languages.map(l => `${l.name} (${l.level})`).join(' · ')}</div>
                             </div>` : ''}
                             <div style="margin-top: auto; opacity: 0.4; font-size: 0.8rem; font-family: var(--font-mono);">

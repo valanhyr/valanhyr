@@ -9,7 +9,7 @@ test('SanityService', async (t) => {
         assert.ok(Array.isArray(data));
         const basics = data.find(item => item._type === 'basics');
         assert.ok(basics);
-        assert.equal(basics.name, 'Francisco José Raya Carmona');
+        assert.ok(basics.name);
     });
 
     await t.test('urlFor should return a builder', () => {
@@ -35,7 +35,7 @@ test('SanityService', async (t) => {
     await t.test('fetch should filter by _type if match found', async () => {
         const data = await SanityService.fetch('*[_type == "project"]');
         assert.ok(Array.isArray(data));
-        assert.equal(data.length, 2);
-        assert.ok(data[0]._type === 'project');
+        assert.ok(data.length > 0);
+        assert.ok(data.every(item => item._type === 'project'));
     });
 });

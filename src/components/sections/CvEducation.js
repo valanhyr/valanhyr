@@ -1,5 +1,6 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t } from '../../i18n/index.js';
 
 export class CvEducation extends BaseComponent {
     connectedCallback() {
@@ -83,10 +84,10 @@ export class CvEducation extends BaseComponent {
                 }
             </style>
 
-            <section id="education" aria-label="Education">
+            <section id="education" aria-label="${t('education.title')}">
                 <div class="top">
-                    <h2>Education</h2>
-                    <div class="hint">CV // Academic Uplinks</div>
+                    <h2>${t('education.title')}</h2>
+                    <div class="hint">${t('education.hint')}</div>
                 </div>
 
                 <div class="grid">

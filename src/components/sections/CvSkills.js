@@ -1,5 +1,6 @@
 import { BaseComponent } from '../BaseComponent.js';
 import { store } from '../../store/state.js';
+import { t } from '../../i18n/index.js';
 
 function collectLeaves(value, out = []) {
     if (Array.isArray(value)) {
@@ -153,10 +154,10 @@ export class CvSkills extends BaseComponent {
                 }
             </style>
 
-            <section id="skills" aria-label="Skills">
+            <section id="skills" aria-label="${t('skills.title')}">
                 <div class="top">
-                    <h2>Skills</h2>
-                    <div class="hint">CV // Stack Overview</div>
+                    <h2>${t('skills.title')}</h2>
+                    <div class="hint">${t('skills.hint')}</div>
                 </div>
 
                 <div class="grid">
@@ -166,7 +167,7 @@ export class CvSkills extends BaseComponent {
                             <div class="box">
                                 <div class="boxTop">
                                     <h3>${String(key)}</h3>
-                                    <div class="meta">${collectLeaves(val, []).length} items</div>
+                                    <div class="meta">${collectLeaves(val, []).length} ${t('skills.items')}</div>
                                 </div>
                                 <div class="chips">
                                     ${leaves.map((s, i) => `<ui-tag interactive style="animation-delay: ${i * 0.05}s">${s}</ui-tag>`).join('')}
